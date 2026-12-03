@@ -529,3 +529,234 @@ export interface AiAssistantMessage {
   referencedEntities?: { name: string; type: string; id: string }[];
   calculationTrace?: string;
 }
+
+export type AssistantWindowMode = 'fullscreen' | 'compact' | 'minimized';
+
+export interface AssistantLiveContext {
+  activeView: string;
+  pageTitleAr: string;
+  pageTitleEn: string;
+  currentUrl: string;
+  establishmentName: string;
+  establishmentCode: string;
+  userFullName: string;
+  userRole: UserRole;
+  themeMode: 'day' | 'night';
+  language: 'ar' | 'en' | 'fr' | 'nl' | 'tr';
+  recipesCount: number;
+  activeRecipeName: string;
+  activeRecipeCost: number;
+  activeRecipePrice: number;
+  varianceCount: number;
+  topVarianceIngredientAr: string;
+  topVarianceIngredientEn: string;
+  topVarianceCost: number;
+  recommendationsCount: number;
+  pendingApprovalsCount: number;
+  recentAuditCount: number;
+  projectedMonthlyProfit: number;
+  projectedFoodCostPercent: number;
+  sofraOrdersCount?: number;
+  pendingServiceCallsCount?: number;
+  activeMenuThemeName?: string;
+}
+
+// -------------------------------------------------------------
+// 11. UNIFIED SOFRA QR, FLOOR OPS, SANFOR & ROLE NOTIFICATIONS
+// -------------------------------------------------------------
+export type NotificationCategory =
+  | 'finance'
+  | 'kitchen'
+  | 'floor'
+  | 'hr'
+  | 'inventory'
+  | 'sofra_qr'
+  | 'platform';
+
+export interface OperationalNotification {
+  id: string;
+  titleAr: string;
+  titleEn: string;
+  bodyAr: string;
+  bodyEn: string;
+  severity: 'info' | 'warning' | 'urgent';
+  category: NotificationCategory;
+  targetRoles: UserRole[];
+  targetView?: string;
+  sessionHallTag?: string;
+  timestamp: string;
+  isRead: boolean;
+}
+
+export type FloorTableStatus =
+  | 'empty'
+  | 'occupied'
+  | 'bill_requested'
+  | 'reserved'
+  | 'needs_cleaning';
+
+export interface SofraFloorTable {
+  id: string;
+  tableNumber: string;
+  hallId: string;
+  hallNameAr: string;
+  hallNameEn: string;
+  seats: number;
+  status: FloorTableStatus;
+  assignedCaptainName?: string;
+  currentGuests?: number;
+  guestName?: string;
+  openedAt?: string;
+  openAmount: number;
+  qrPath: string;
+}
+
+export type ServiceCallType = 'call_captain' | 'request_bill' | 'clean_table' | 'water_refill';
+
+export interface SofraServiceCall {
+  id: string;
+  tableNumber: string;
+  hallNameAr: string;
+  hallNameEn: string;
+  callType: ServiceCallType;
+  note?: string;
+  createdAt: string;
+  status: 'open' | 'resolved';
+  targetRoles: UserRole[];
+}
+
+export type KdsStationId = 'kitchen_hot' | 'grill' | 'bar_drinks' | 'bakery_pastry';
+export type KdsTicketStatus = 'pending' | 'preparing' | 'ready' | 'served';
+
+export interface KitchenPrepTicket {
+  id: string;
+  orderNumber: string;
+  source: 'sofra_qr' | 'captain' | 'cashier';
+  orderMode: 'dine_in' | 'take_away' | 'delivery';
+  tableNumber?: string;
+  customerName: string;
+  station: KdsStationId;
+  items: {
+    id: string;
+    nameAr: string;
+    nameEn: string;
+    quantity: number;
+    unitPrice: number;
+    notes?: string;
+  }[];
+  totalAmount: number;
+  status: KdsTicketStatus;
+  createdAt: string;
+}
+
+export interface SanforKnowledgeEntry {
+  id: string;
+  scope: 'guest_menu' | 'captain_floor' | 'host_reception' | 'all_front';
+  triggerKeywordsAr: string[];
+  triggerKeywordsEn: string[];
+  answerAr: string;
+  answerEn: string;
+  updatedAt: string;
+}
+
+export type TygosPackageId =
+  | 'sofra_qr'
+  | 'pos_service'
+  | 'takalifi'
+  | 'hisabati'
+  | 'hr_crm'
+  | 'erp_full'
+  | 'owners_ai';
+
+export interface TenantPackageAssignment {
+  establishmentId: string;
+  customSubdomain: string;
+  sofraUrl: string;
+  packages: Record<TygosPackageId, boolean>;
+}
+
+// -------------------------------------------------------------
+// 12. SUPER ADMIN LANDING HUB & 7-PACKAGE VISUAL CMS TYPES
+// -------------------------------------------------------------
+export type LandingPageKey = 'hub' | TygosPackageId;
+
+export type LandingLayoutEngine =
+  | 'tygos-signature'
+  | 'lusion-3d'
+  | 'spotlight-editorial'
+  | 'snellenberg-motion'
+  | 'cult-avant'
+  | 'shadcn-business'
+  | 'cruip-video'
+  | 'magic-bento'
+  | 'vercel-precision'
+  | 'apple-showcase'
+  | 'aceternity-3d'
+  | 'eldora-luxury'
+  | 'cairo-atelier'
+  | 'roast-specialty'
+  | 'oud-botanical'
+  | 'swiss-grid';
+
+export interface LandingColorSet {
+  bgHex: string;
+  cardHex: string;
+  headingHex: string;
+  textHex: string;
+  accentHex: string;
+  borderHex: string;
+}
+
+export interface LandingTypographyConfig {
+  arHeadingFont: string;
+  arBodyFont: string;
+  enHeadingFont: string;
+  enBodyFont: string;
+  headingWeight: number;
+  bodyWeight: number;
+  headingScale: number; // 85..130
+  bodyScale: number; // 88..118
+}
+
+export interface LandingSectionCms {
+  id: string;
+  labelAr: string;
+  labelEn: string;
+  subtitleAr: string;
+  subtitleEn: string;
+  visible: boolean;
+  backgroundImageUrl: string;
+  backgroundOpacity: number; // 0..0.9
+}
+
+export interface LandingPageContentOverride {
+  pageKey: LandingPageKey;
+  visible: boolean;
+  kickerAr: string;
+  kickerEn: string;
+  headlineAr: string;
+  headlineEn: string;
+  subtitleAr: string;
+  subtitleEn: string;
+  ctaLabelAr: string;
+  ctaLabelEn: string;
+  showcaseMediaUrl: string; // image or video URL
+  heroBgImageUrl: string;
+  heroBgOpacity: number; // 0..0.85
+}
+
+export interface LandingStudioCmsConfig {
+  activeSkinId: string;
+  layoutEngine: LandingLayoutEngine;
+  cardRadiusPx: number;
+  tilt3D: boolean;
+  shineEffect: boolean;
+  useCustomColors: boolean;
+  lightColors: LandingColorSet;
+  darkColors: LandingColorSet;
+  typography: LandingTypographyConfig;
+  sections: LandingSectionCms[];
+  pages: Record<LandingPageKey, LandingPageContentOverride>;
+}
+
+

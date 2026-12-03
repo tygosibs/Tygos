@@ -13,7 +13,10 @@ interface TygosLogoProps {
   showSubtitle?: boolean;
 }
 
-const LOGO_SRC = '/assets/aistudio/1793697201912_bf1cbdeb.png';
+// App Icon (Tiger Head)
+const APP_ICON_SRC = '/assets/aistudio/Tygos_icon_9e90f87f.png';
+// Program Logo (Tiger Head + TYGOS Wordmark for social sharing & login hero)
+const PROGRAM_LOGO_SRC = '/assets/aistudio/Tygos_program_logo_5b286131.png';
 
 export const TygosLogo: React.FC<TygosLogoProps> = ({
   variant = 'compact',
@@ -24,8 +27,8 @@ export const TygosLogo: React.FC<TygosLogoProps> = ({
     return (
       <div className={`relative inline-flex items-center justify-center ${className}`}>
         <img
-          src={LOGO_SRC}
-          alt="Tygos Mark"
+          src={APP_ICON_SRC}
+          alt="TYGOS"
           referrerPolicy="no-referrer"
           className="w-9 h-9 object-contain select-none"
         />
@@ -37,18 +40,18 @@ export const TygosLogo: React.FC<TygosLogoProps> = ({
     return (
       <div className={`flex items-center gap-3 ${className}`}>
         <img
-          src={LOGO_SRC}
-          alt="Tygos"
+          src={APP_ICON_SRC}
+          alt="TYGOS"
           referrerPolicy="no-referrer"
           className="w-10 h-10 object-contain select-none shrink-0"
         />
         <div className="flex flex-col">
-          <span className="text-lg font-extrabold tracking-tight text-white dark:text-white light:text-slate-900 group-hover:text-cyan-400 transition-colors">
-            Tygos
+          <span className="text-lg font-extrabold tracking-tight text-[#0A2A6B] dark:text-[#F6EFE3]">
+            TYGOS
           </span>
           {showSubtitle && (
-            <span className="text-[10px] uppercase tracking-wider text-cyan-400 font-medium">
-              Hospitality
+            <span className="text-[11px] font-medium text-[#6B665E] dark:text-[#8A9AB8]">
+              إدارة الضيافة والمطاعم
             </span>
           )}
         </div>
@@ -60,16 +63,14 @@ export const TygosLogo: React.FC<TygosLogoProps> = ({
     return (
       <div className={`inline-flex items-center gap-2.5 ${className}`}>
         <img
-          src={LOGO_SRC}
-          alt="Tygos"
+          src={APP_ICON_SRC}
+          alt="TYGOS"
           referrerPolicy="no-referrer"
-          className="w-8 h-8 object-contain select-none shrink-0"
+          className="w-9 h-9 object-contain select-none shrink-0"
         />
-        <div className="flex items-baseline gap-1.5">
-          <span className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Tygos
-          </span>
-        </div>
+        <span className="text-lg font-black tracking-tight text-[#0A2A6B] dark:text-[#F6EFE3]">
+          TYGOS
+        </span>
       </div>
     );
   }
@@ -77,20 +78,16 @@ export const TygosLogo: React.FC<TygosLogoProps> = ({
   if (variant === 'login') {
     return (
       <div className={`flex flex-col items-center text-center ${className}`}>
-        <div className="relative mb-3">
-          <div className="absolute inset-0 bg-cyan-500/10 dark:bg-cyan-500/20 rounded-full blur-2xl transform scale-125 pointer-events-none" />
+        <div className="px-5 py-3 rounded-2xl bg-[#F6EFE3] border border-[#E4D8C5] shadow-sm mb-3">
           <img
-            src={LOGO_SRC}
-            alt="Tygos Hospitality Platform"
+            src={PROGRAM_LOGO_SRC}
+            alt="TYGOS Hospitality Management"
             referrerPolicy="no-referrer"
-            className="w-24 h-24 sm:w-28 sm:h-28 object-contain relative z-10 select-none drop-shadow-lg"
+            className="w-36 h-36 sm:w-40 sm:h-40 object-contain select-none"
           />
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          Tygos
-        </h1>
-        <p className="text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold mt-1">
-          Hospitality Intelligence & ERP
+        <p className="text-xs font-semibold text-[#6B665E] dark:text-[#8A9AB8]">
+          منظومة إدارة المطاعم والكافيهات والفنادق
         </p>
       </div>
     );
@@ -99,18 +96,14 @@ export const TygosLogo: React.FC<TygosLogoProps> = ({
   if (variant === 'splash') {
     return (
       <div className={`flex flex-col items-center justify-center p-8 ${className}`}>
-        <img
-          src={LOGO_SRC}
-          alt="Tygos"
-          referrerPolicy="no-referrer"
-          className="w-36 h-36 object-contain select-none animate-pulse"
-        />
-        <h1 className="text-4xl font-extrabold tracking-tight text-white mt-4">
-          Tygos
-        </h1>
-        <p className="text-sm text-cyan-300 tracking-wider mt-1">
-          Enterprise Hospitality System
-        </p>
+        <div className="p-6 rounded-3xl bg-[#F6EFE3] border border-[#E4D8C5] shadow-lg">
+          <img
+            src={PROGRAM_LOGO_SRC}
+            alt="TYGOS"
+            referrerPolicy="no-referrer"
+            className="w-40 h-40 object-contain select-none"
+          />
+        </div>
       </div>
     );
   }
@@ -119,18 +112,18 @@ export const TygosLogo: React.FC<TygosLogoProps> = ({
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       <img
-        src={LOGO_SRC}
-        alt="Tygos"
+        src={APP_ICON_SRC}
+        alt="TYGOS"
         referrerPolicy="no-referrer"
         className="w-11 h-11 object-contain select-none shrink-0"
       />
       <div className="flex flex-col">
-        <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
-          Tygos
+        <span className="text-xl font-black tracking-tight text-[#0A2A6B] dark:text-[#F6EFE3]">
+          TYGOS
         </span>
         {showSubtitle && (
-          <span className="text-[11px] font-medium text-slate-500 dark:text-cyan-400 tracking-wide">
-            Hospitality Management Ecosystem
+          <span className="text-xs font-medium text-[#6B665E] dark:text-[#8A9AB8]">
+            منظومة إدارة الضيافة
           </span>
         )}
       </div>

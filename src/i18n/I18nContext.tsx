@@ -14,6 +14,8 @@ export interface I18nContextType {
   setLanguage: (lang: LanguageCode) => void;
   dir: 'ltr' | 'rtl';
   isRtl: boolean;
+  defaultCurrency: string;
+  setDefaultCurrency: (curr: string) => void;
   t: (key: string, fallback?: string) => string;
   formatCurrency: (amount: number, currency?: string) => string;
   formatNumber: (value: number, decimals?: number) => string;
@@ -22,34 +24,20 @@ export interface I18nContextType {
 
 const SUPPORTED_LANGUAGES: LanguageCode[] = ['ar', 'en', 'fr', 'nl', 'tr'];
 
+const LANG_STORAGE_KEY = 'tygos_lang_pref_v3';
+
 /**
  * Priority order for language resolution:
- * 1. Previously saved user language preference in localStorage
- * 2. Supported device/browser language (e.g. navigator.language)
- * 3. Arabic fallback (Official primary language of Tygos)
+ * 1. Explicitly selected user preference in localStorage
+ * 2. Arabic fallback (Official primary language of Tygos, RTL)
  */
 function resolveInitialLanguage(): LanguageCode {
-  // 1. Saved preference
   if (typeof window !== 'undefined') {
-    const saved = localStorage.getItem('tygos_lang') as LanguageCode | null;
+    const saved = localStorage.getItem(LANG_STORAGE_KEY) as LanguageCode | null;
     if (saved && SUPPORTED_LANGUAGES.includes(saved)) {
       return saved;
     }
-
-    // 2. Browser / Device language
-    try {
-      const browserLang = (navigator.language || (navigator as any).userLanguage || '').toLowerCase();
-      if (browserLang.startsWith('ar')) return 'ar';
-      if (browserLang.startsWith('en')) return 'en';
-      if (browserLang.startsWith('fr')) return 'fr';
-      if (browserLang.startsWith('nl')) return 'nl';
-      if (browserLang.startsWith('tr')) return 'tr';
-    } catch {
-      // Ignore detection errors in headless / sandbox environments
-    }
   }
-
-  // 3. Official primary default: Arabic
   return 'ar';
 }
 
@@ -57,6 +45,7 @@ const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
 export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<LanguageCode>(resolveInitialLanguage);
+  const [defaultCurrency, setDefaultCurrency] = useState<string>('USD');
 
   const dir: 'ltr' | 'rtl' = language === 'ar' ? 'rtl' : 'ltr';
   const isRtl = dir === 'rtl';
@@ -64,7 +53,7 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     document.documentElement.setAttribute('dir', dir);
     document.documentElement.setAttribute('lang', language);
-    localStorage.setItem('tygos_lang', language);
+    localStorage.setItem(LANG_STORAGE_KEY, language);
   }, [language, dir]);
 
   const setLanguage = (lang: LanguageCode) => {
@@ -75,8 +64,8 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return TRANSLATIONS[language]?.[key] || TRANSLATIONS.en?.[key] || fallback || key;
   };
 
-  const boundFormatCurrency = (amount: number, currency: string = 'USD'): string => {
-    return formatCurrency(amount, currency, language);
+  const boundFormatCurrency = (amount: number, currency?: string): string => {
+    return formatCurrency(amount, currency || defaultCurrency, language);
   };
 
   const boundFormatNumber = (value: number, decimals: number = 0): string => {
@@ -94,6 +83,8 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setLanguage,
         dir,
         isRtl,
+        defaultCurrency,
+        setDefaultCurrency,
         t,
         formatCurrency: boundFormatCurrency,
         formatNumber: boundFormatNumber,

@@ -7,12 +7,9 @@ import React, { useState } from 'react';
 import {
   X,
   Shield,
-  Clock,
   CheckCircle,
   XCircle,
-  AlertTriangle,
   Lock,
-  UserCheck,
 } from 'lucide-react';
 import { useBusiness } from '../../context/BusinessContext.tsx';
 import { useAuth } from '../../context/AuthContext.tsx';
@@ -46,23 +43,23 @@ export const PrivilegedAccessModal: React.FC = () => {
   const resourceOptions = [
     {
       key: 'HR_PAYROLL_MASTER',
-      labelAr: 'مسير الرواتب المعتمد وكشف الأجور',
-      labelEn: 'Approved Establishment Payroll Register',
+      labelAr: 'كشف الرواتب والأجور المعتمد',
+      labelEn: 'Approved Staff Payroll Register',
     },
     {
       key: 'FINANCIAL_PROFIT_LEDGER',
-      labelAr: 'دفتر الأرباح ودفتر الأستاذ العام',
-      labelEn: 'Financial P&L & General Ledger Master',
+      labelAr: 'ملخص الأرباح والحسابات العامة',
+      labelEn: 'Financial Profits & General Accounts',
     },
     {
       key: 'RECIPE_COST_OVERRIDE',
-      labelAr: 'صلاحية تعديل التكاليف المعيارية للوصفات',
-      labelEn: 'Standard Recipe Cost Override Access',
+      labelAr: 'تعديل تكاليف الوصفات المعتمدة',
+      labelEn: 'Approved Recipe Cost Adjustment',
     },
     {
       key: 'AUDIT_MASTER_TRAIL',
-      labelAr: 'سجل التدقيق الأمني ومراقبة الجلسات',
-      labelEn: 'System Audit Trail & Session Compliance',
+      labelAr: 'سجل المراجعة والرقابة الإدارية',
+      labelEn: 'Management Review & Audit Log',
     },
   ];
 
@@ -89,34 +86,29 @@ export const PrivilegedAccessModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-xs animate-fade-in">
-      <div className="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#071A3D]/60 backdrop-blur-xs animate-fade-in">
+      <div className="w-full max-w-2xl bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#2E2A26] dark:text-[#C9D2E8]">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-800 bg-slate-950/80 flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-[#E4D8C5] dark:border-[#203B70] bg-[#F6EFE3] dark:bg-[#071A3D] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
+            <div className="p-2.5 rounded-xl bg-[#0A2A6B] text-[#FFFDF8] dark:bg-[#F6EFE3] dark:text-[#0A2A6B]">
               <Shield className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-white">
-                  {isAr ? 'مركز طلبات التصريح الأمني المؤقت' : 'Privileged Access Escalation Center'}
-                </h3>
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono">
-                  Zero Password Sharing
-                </span>
-              </div>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <h3 className="text-base font-bold text-[#0A2A6B] dark:text-[#F6EFE3]">
+                {isAr ? 'طلبات التصريح المؤقت للبيانات الحساسة' : 'Temporary Access Approval Center'}
+              </h3>
+              <p className="text-xs text-[#6B665E] dark:text-[#8A9AB8] mt-0.5">
                 {isAr
-                  ? 'بروتوكول أمني مشفر يتيح الحصول على تصريح مؤقت دون مشاركة كلمات مرور المشرفين.'
-                  : 'Zero-trust escalation workflow granting timed audit-tracked access without sharing supervisor passwords.'}
+                  ? 'يتيح للموظف طلب إذن مؤقت من المدير لمراجعة البيانات الحساسة دون مشاركة كلمات المرور.'
+                  : 'Allows team members to request time-limited approval from a manager safely.'}
               </p>
             </div>
           </div>
 
           <button
             onClick={() => setIsAccessModalOpen(false)}
-            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-2 text-[#6B665E] dark:text-[#8A9AB8] hover:text-[#0A2A6B] dark:hover:text-[#F6EFE3] rounded-lg transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -124,79 +116,82 @@ export const PrivilegedAccessModal: React.FC = () => {
 
         {/* Content Body */}
         <div className="p-5 overflow-y-auto max-h-[75vh] space-y-6 text-xs">
-          {/* Active / Pending Requests List */}
           {privilegedRequests.length > 0 && (
             <div className="space-y-3">
-              <h4 className="font-bold text-slate-300 uppercase tracking-wider text-[11px]">
-                {isAr ? 'الطلبات المسجلة وجلسات التصريح المؤقت' : 'Logged Requests & Timed Sessions'}
+              <h4 className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3] text-xs">
+                {isAr ? 'الطلبات الحالية وسجل الموافقات' : 'Current Requests & Approvals'}
               </h4>
 
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {privilegedRequests.map((req) => (
                   <div
                     key={req.id}
-                    className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="p-4 rounded-xl bg-[#F6EFE3] dark:bg-[#071A3D] border border-[#E4D8C5] dark:border-[#203B70] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-white">
+                        <span className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3]">
                           {isAr ? req.targetResourceLabelAr : req.targetResourceLabelEn}
                         </span>
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase font-mono ${
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-lg ${
                             req.status === 'approved'
-                              ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                               : req.status === 'rejected'
-                              ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
-                              : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+                              ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                              : 'bg-[#FFF5EC] text-[#FF7A00] border border-[#FF7A00]/40'
                           }`}
                         >
-                          {req.status}
+                          {req.status === 'approved'
+                            ? isAr ? 'مقبول' : 'Approved'
+                            : req.status === 'rejected'
+                            ? isAr ? 'مرفوض' : 'Rejected'
+                            : isAr ? 'قيد المراجعة' : 'Pending'}
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-slate-400 mt-1">
-                        {isAr ? 'مقدم الطلب:' : 'Requester:'} <strong className="text-slate-200">{req.requesterName}</strong> ·{' '}
+                      <p className="text-[11px] text-[#6B665E] dark:text-[#8A9AB8] mt-1">
+                        {isAr ? 'مقدم الطلب:' : 'Requester:'}{' '}
+                        <strong className="text-[#2E2A26] dark:text-[#F6EFE3]">{req.requesterName}</strong> ·{' '}
                         {isAr ? 'المدة:' : 'Duration:'} {req.requestedDurationMinutes} {isAr ? 'دقيقة' : 'mins'}
                       </p>
-                      <p className="text-[11px] text-cyan-300 mt-0.5">
-                        {isAr ? 'السبب المعلن:' : 'Reason:'} "{req.justificationReason}"
+                      <p className="text-[11px] text-[#0A2A6B] dark:text-[#C9D2E8] mt-0.5">
+                        {isAr ? 'السبب:' : 'Reason:'} "{req.justificationReason}"
                       </p>
 
                       {req.temporarySessionId && (
-                        <div className="mt-2 text-[10px] font-mono text-emerald-400 bg-emerald-950/30 px-2 py-1 rounded border border-emerald-500/20" dir="ltr">
-                          SESSION TOKEN: {req.temporarySessionId} (Expires: {req.expiresAt})
+                        <div className="mt-2 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-lg" dir="ltr">
+                          {req.temporarySessionId} ({req.expiresAt})
                         </div>
                       )}
 
                       {req.rejectionReason && (
-                        <p className="text-[11px] text-rose-400 mt-1">
-                          {isAr ? 'سبب الرفض المسجل في التدقيق:' : 'Audit Rejection Reason:'} "{req.rejectionReason}"
+                        <p className="text-[11px] text-rose-600 dark:text-rose-400 mt-1">
+                          {isAr ? 'سبب الرفض:' : 'Rejection Note:'} "{req.rejectionReason}"
                         </p>
                       )}
                     </div>
 
-                    {/* Supervisor Approval Actions */}
                     {isSupervisor && req.status === 'pending' && (
                       <div className="flex items-center gap-2 shrink-0">
                         {rejectId === req.id ? (
                           <div className="flex items-center gap-1.5">
                             <input
                               type="text"
-                              placeholder={isAr ? 'سبب الرفض (إلزامي للتدقيق)...' : 'Rejection reason...'}
+                              placeholder={isAr ? 'سبب الرفض...' : 'Reason...'}
                               value={rejectionReason}
                               onChange={(e) => setRejectionReason(e.target.value)}
-                              className="px-2 py-1 bg-slate-900 border border-rose-500/40 rounded text-xs text-white"
+                              className="px-2 py-1 bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded text-xs"
                             />
                             <button
                               onClick={() => handleConfirmReject(req.id)}
-                              className="px-2.5 py-1 bg-rose-600 hover:bg-rose-500 text-white rounded font-bold"
+                              className="px-2.5 py-1 bg-rose-600 text-white rounded font-bold cursor-pointer"
                             >
                               {isAr ? 'تأكيد' : 'Confirm'}
                             </button>
                             <button
                               onClick={() => setRejectId(null)}
-                              className="px-2 py-1 bg-slate-800 text-slate-400 rounded"
+                              className="px-2 py-1 bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded cursor-pointer"
                             >
                               {isAr ? 'إلغاء' : 'Cancel'}
                             </button>
@@ -205,14 +200,14 @@ export const PrivilegedAccessModal: React.FC = () => {
                           <>
                             <button
                               onClick={() => approvePrivilegedAccessRequest(req.id)}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-xs"
+                              className="px-3 py-1.5 rounded-xl bg-[#0A2A6B] text-[#FFFDF8] dark:bg-[#F6EFE3] dark:text-[#0A2A6B] font-bold flex items-center gap-1.5 cursor-pointer"
                             >
                               <CheckCircle className="w-3.5 h-3.5" />
-                              <span>{isAr ? 'قبول ومنح جلسة' : 'Approve & Issue'}</span>
+                              <span>{isAr ? 'موافقة' : 'Approve'}</span>
                             </button>
                             <button
                               onClick={() => setRejectId(req.id)}
-                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950/60 hover:text-rose-300 text-slate-300 font-medium flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-xl bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] text-rose-600 dark:text-rose-400 font-bold flex items-center gap-1 cursor-pointer"
                             >
                               <XCircle className="w-3.5 h-3.5" />
                               <span>{isAr ? 'رفض' : 'Reject'}</span>
@@ -230,21 +225,21 @@ export const PrivilegedAccessModal: React.FC = () => {
           {/* New Request Form */}
           <form
             onSubmit={handleSubmitRequest}
-            className="p-4 bg-slate-950/60 rounded-xl border border-slate-800 space-y-4"
+            className="p-4 bg-[#F6EFE3] dark:bg-[#071A3D] rounded-xl border border-[#E4D8C5] dark:border-[#203B70] space-y-4"
           >
-            <h4 className="font-bold text-slate-200 uppercase tracking-wider text-[11px] flex items-center gap-2">
-              <Lock className="w-3.5 h-3.5 text-cyan-400" />
-              <span>{isAr ? 'تقديم طلب تصريح مؤقت جديد' : 'Submit New Privileged Access Request'}</span>
+            <h4 className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3] text-xs flex items-center gap-2">
+              <Lock className="w-4 h-4 text-[#FF7A00]" />
+              <span>{isAr ? 'تقديم طلب تصريح مؤقت جديد' : 'New Temporary Access Request'}</span>
             </h4>
 
             <div className="space-y-1.5">
-              <label className="text-[11px] text-slate-400 font-semibold">
-                {isAr ? 'المورد أو البيان المحمي المطلوب الوصول إليه:' : 'Protected Resource Requested:'}
+              <label className="text-[11px] text-[#0A2A6B] dark:text-[#F6EFE3] font-bold">
+                {isAr ? 'القسم أو البيان المطلوب مراجعته:' : 'Section Requested:'}
               </label>
               <select
                 value={resource}
                 onChange={(e) => setResource(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-cyan-500"
+                className="w-full px-3 py-2 bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-xl text-xs text-[#2E2A26] dark:text-[#F6EFE3] focus:outline-none focus:border-[#0A2A6B]"
               >
                 {resourceOptions.map((opt) => (
                   <option key={opt.key} value={opt.key}>
@@ -255,36 +250,36 @@ export const PrivilegedAccessModal: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[11px] text-slate-400 font-semibold">
-                {isAr ? 'سبب ومبرر الطلب (يسجل في سجل التدقيق الأمني):' : 'Business Justification (Audit Logged):'}
+              <label className="text-[11px] text-[#0A2A6B] dark:text-[#F6EFE3] font-bold">
+                {isAr ? 'سبب الطلب:' : 'Reason for Request:'}
               </label>
               <textarea
                 rows={2}
                 placeholder={
                   isAr
-                    ? 'اكتب سبب طلب الوصول بدقة (مثال: تدقيق انحراف استهلاك الوصفة لشهر نوفمبر...)'
-                    : 'Provide operational justification for audit trail...'
+                    ? 'اكتب سبب الطلب باختصار (مثال: مراجعة تكلفة وصفة الأسبوع الماضي...)'
+                    : 'Briefly state why access is needed...'
                 }
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-cyan-500"
+                className="w-full px-3 py-2 bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-xl text-xs text-[#2E2A26] dark:text-[#F6EFE3] focus:outline-none focus:border-[#0A2A6B]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[11px] text-slate-400 font-semibold">
-                {isAr ? 'المدة المطلوبة للجلسة المؤقتة:' : 'Requested Duration:'}
+              <label className="text-[11px] text-[#0A2A6B] dark:text-[#F6EFE3] font-bold">
+                {isAr ? 'المدة المطلوبة:' : 'Duration:'}
               </label>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 {[15, 30, 60, 120].map((mins) => (
                   <button
                     key={mins}
                     type="button"
                     onClick={() => setDuration(mins)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
                       duration === mins
-                        ? 'bg-cyan-600 text-white'
-                        : 'bg-slate-900 text-slate-400 border border-slate-800'
+                        ? 'bg-[#0A2A6B] text-[#FFFDF8] dark:bg-[#F6EFE3] dark:text-[#0A2A6B]'
+                        : 'bg-[#FFFDF8] dark:bg-[#12264E] text-[#6B665E] dark:text-[#8A9AB8] border border-[#E4D8C5] dark:border-[#203B70]'
                     }`}
                   >
                     {mins} {isAr ? 'دقيقة' : 'mins'}
@@ -298,11 +293,11 @@ export const PrivilegedAccessModal: React.FC = () => {
               disabled={!reason.trim()}
               className={`w-full py-2.5 rounded-xl font-bold transition-colors cursor-pointer ${
                 reason.trim()
-                  ? 'bg-cyan-600 hover:bg-cyan-500 text-white shadow-md'
-                  : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                  ? 'bg-[#FF7A00] hover:bg-[#E66E00] text-[#FFFDF8] shadow-xs'
+                  : 'bg-[#E4D8C5] dark:bg-[#203B70] text-[#6B665E] dark:text-[#8A9AB8] cursor-not-allowed'
               }`}
             >
-              {isAr ? 'إرسال طلب التصريح الأمني للمشرف' : 'Submit Timed Request to Supervisor'}
+              {isAr ? 'إرسال الطلب للمشرف' : 'Send Request to Manager'}
             </button>
           </form>
         </div>

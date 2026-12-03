@@ -127,7 +127,7 @@ export const SECTION_12_DIAGNOSTICS: Record<DiagnosticQueryId, BusinessDiagnosti
         descriptionAr: 'زيادة نسبة الهالك التشغيلي بنسبة +11.5% نتيجة فاقد تشذيب اللحوم.',
         descriptionEn: 'Prep waste increased +11.5% due to excessive butcher trim scrap.',
         evidenceNotesAr: 'سجل الهالك رقم #401 أظهر تلف 12.4 كجم لحم أنجوس نتيجة عدم الالتزام بمواصفة التشذيب.',
-        evidenceNotesEn: 'Waste log #401 registered 12.4kg Angus trim beyond SOP allowance.',
+        evidenceNotesEn: 'Waste log #401 registered 12.4kg Angus trim beyond prep standards.',
       },
       {
         factorId: 'f-labor-ot',
@@ -176,8 +176,8 @@ export const SECTION_12_DIAGNOSTICS: Record<DiagnosticQueryId, BusinessDiagnosti
     managementConclusionEn:
       'Profit compression stems from ingredient price inflation (+6.2%) and butchery trim waste (+11.5%). Volume is healthy; margin leakage is operational.',
     recommendedActionRoute: 'cost_control',
-    recommendedActionLabelAr: 'فتح حاسبة محاكاة التكلفة (What-If)',
-    recommendedActionLabelEn: 'Open What-If Cost Simulator',
+    recommendedActionLabelAr: 'فتح حاسبة اختبار الأسعار والأرباح',
+    recommendedActionLabelEn: 'Open Price & Margin Calculator',
   },
 
   why_profit_increased: {
@@ -205,8 +205,8 @@ export const SECTION_12_DIAGNOSTICS: Record<DiagnosticQueryId, BusinessDiagnosti
       },
       {
         factorId: 'f-waste-sop',
-        nameAr: 'انخفاض نسبة الهالك بفضل معايير التحضير SOP',
-        nameEn: 'SOP Prep Sheets Waste Reduction',
+        nameAr: 'انخفاض نسبة الهالك بفضل معايير التحضير الدقيقة',
+        nameEn: 'Standardized Prep Sheets Waste Reduction',
         impactAmount: 710.0,
         percentageContribution: 25.0,
         direction: 'positive',
@@ -313,7 +313,7 @@ export const SECTION_12_DIAGNOSTICS: Record<DiagnosticQueryId, BusinessDiagnosti
       'Food cost inflation is a dual issue: raw supplier price drift (+14.2%) compounded by portion scale drift (+18g/portion). Scale calibration and menu price review required.',
     recommendedActionRoute: 'menu',
     recommendedActionLabelAr: 'إعادة ضبط مكونات الوصفة وسعر البيع',
-    recommendedActionLabelEn: 'Realign Recipe BOM & Selling Price',
+    recommendedActionLabelEn: 'Realign Recipe & Selling Price',
   },
 
   why_beverage_cost_increased: {
@@ -510,7 +510,7 @@ export const SECTION_12_DIAGNOSTICS: Record<DiagnosticQueryId, BusinessDiagnosti
     managementConclusionEn:
       'The classic hospitality paradox: high top-line growth driven by 22% aggregator commissions and discounted combos expanded revenue while destroying net profitability.',
     recommendedActionRoute: 'cost_control',
-    recommendedActionLabelAr: 'تشغيل محاكاة تعديل أسعار التوصيل (What-If)',
+    recommendedActionLabelAr: 'حساب تعديل أسعار التوصيل',
     recommendedActionLabelEn: 'Simulate Delivery Margin Realignment',
   },
 
@@ -625,7 +625,7 @@ export const SECTION_12_DIAGNOSTICS: Record<DiagnosticQueryId, BusinessDiagnosti
       },
     ],
     departmentBreakdown: [
-      { department: 'Main Kitchen BOM', impactPercent: 54.0, varianceValue: 1182.6 },
+      { department: 'Main Kitchen', impactPercent: 54.0, varianceValue: 1182.6 },
       { department: 'Purchasing & Supply Chain', impactPercent: 31.0, varianceValue: 678.9 },
       { department: 'Packaging Stores', impactPercent: 15.0, varianceValue: 328.5 },
     ],
@@ -746,7 +746,7 @@ export function generateSmartRecommendations(): BusinessRecommendation[] {
       measurableEvidenceEn: 'Current selling price $14.50 vs portion cost of $5.58 yields 38.5% food cost ratio.',
       possibleRootCauseAr: 'عدم احتساب ارتفاع سعر الجبن المستورد في سعر البيع المعتمد منذ 6 أشهر.',
       possibleRootCauseEn: 'Import tariff drift on dairy items not adjusted in menu base price over past 6 months.',
-      recommendedActionAr: 'إجراء محاكاة سعرية عبر أداة What-If لرفع السعر إلى $16.50 أو ضبط وزن الجبن إلى 125 غرام معيارية.',
+      recommendedActionAr: 'اختبار رفع السعر إلى $16.50 عبر حاسبة الأرباح أو ضبط وزن الجبن إلى 125 غرام معيارية.',
       recommendedActionEn: 'Simulate menu adjustment to $16.50 or calibrate standardized cheese portioning to 125g.',
       expectedFinancialImpactAr: 'خفض نسبة تكلفة الطعام إلى 29.8% وزيادة العائد بمقدار $890 شهرياً.',
       expectedFinancialImpactEn: 'Restores food cost to 29.8% and captures $890 additional monthly gross margin.',

@@ -107,7 +107,7 @@ export function evaluateTheoreticalVsActual(
       recommendedAuditActionEn:
         variancePercentage > 10
           ? 'Recommend calibration check of kitchen portion scales and review of supplier receiving weights.'
-          : 'Routine follow-up with executive chef to maintain adherence to standard portion SOPs.',
+          : 'Routine follow-up with executive chef to maintain adherence to standard portion guidelines.',
     };
   });
 }

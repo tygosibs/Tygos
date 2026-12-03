@@ -6,23 +6,13 @@
 import React, { useState } from 'react';
 import {
   Utensils,
-  Layers,
-  ChefHat,
   Search,
   Plus,
   Scale,
-  DollarSign,
-  TrendingUp,
-  Percent,
-  Check,
   X,
-  FileSpreadsheet,
   Clock,
   Droplet,
-  Zap,
-  Flame,
   Package as PackageIcon,
-  ShieldAlert,
   History,
 } from 'lucide-react';
 import { MOCK_MENU_ITEMS } from '../../data/mockData.ts';
@@ -32,7 +22,7 @@ import { useBusiness } from '../../context/BusinessContext.tsx';
 import { RecipeVersion } from '../../domain/types.ts';
 
 export const MenuRecipeModule: React.FC = () => {
-  const { t, formatCurrency, formatNumber, language } = useI18n();
+  const { t, formatCurrency, language } = useI18n();
   const { activeRecipe, createRecipeVersion } = useBusiness();
 
   const [selectedDepartment, setSelectedDepartment] = useState<string>('All');
@@ -83,39 +73,37 @@ export const MenuRecipeModule: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#0A2A6B] dark:text-[#F6EFE3]">
             {t('menu.title')}
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-[#6B665E] dark:text-[#8A9AB8] mt-1">
             {isAr
-              ? 'محرك الوصفات المعيارية المتقدم، إصدارات الوصفات (V1, V2)، واحتساب التكلفة الحقيقية الشاملة للمنتج.'
-              : 'Advanced Recipe Engine, immutable versioning (V1, V2), and true product cost breakdown.'}
+              ? 'إدارة مكونات الأطباق، حساب التكلفة الفعلية للوجبة، ومتابعة تعديلات الأسعار والمقادير.'
+              : 'Manage dish ingredients, true portion cost breakdown, and recipe updates.'}
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setIsNewVersionModalOpen(true)}
-            className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
-          >
-            <Plus className="w-4 h-4" />
-            <span>{isAr ? 'إصدار نسخة جديدة من الوصفة' : 'Create New Recipe Version'}</span>
-          </button>
-        </div>
+        <button
+          onClick={() => setIsNewVersionModalOpen(true)}
+          className="px-4 py-2.5 text-xs font-bold rounded-xl bg-[#FF7A00] hover:bg-[#E66E00] text-[#FFFDF8] transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs self-start sm:self-auto"
+        >
+          <Plus className="w-4 h-4" />
+          <span>{isAr ? 'اعتماد تحديث جديد للوصفة' : 'Save New Recipe Update'}</span>
+        </button>
       </div>
 
       {/* Production Department Filter Tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
+      <div className="flex items-center gap-1.5 overflow-x-auto p-2 bg-[#FFFDF8] dark:bg-[#12264E] rounded-2xl border border-[#E4D8C5] dark:border-[#203B70] shadow-xs">
         {departments.map((dept) => (
           <button
             key={dept}
             onClick={() => setSelectedDepartment(dept)}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+            className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-colors whitespace-nowrap cursor-pointer ${
               selectedDepartment === dept
-                ? 'bg-slate-900 text-white dark:bg-cyan-500 dark:text-slate-950 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                ? 'bg-[#0A2A6B] text-[#FFFDF8] dark:bg-[#F6EFE3] dark:text-[#0A2A6B]'
+                : 'text-[#6B665E] dark:text-[#8A9AB8] hover:text-[#0A2A6B] dark:hover:text-[#F6EFE3] hover:bg-[#F6EFE3] dark:hover:bg-[#071A3D]'
             }`}
           >
             {dept === 'All' ? t('menu.allStations') : dept}
@@ -123,18 +111,18 @@ export const MenuRecipeModule: React.FC = () => {
         ))}
       </div>
 
-      {/* 2-Column Split: Product Catalog on Left, Comprehensive Recipe Engine on Right */}
+      {/* 2-Column Split: Product Catalog & Recipe Details */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Product Catalog */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs space-y-3">
+        <div className="lg:col-span-5 bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-2xl p-4 shadow-xs space-y-3">
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute start-3 top-2.5" />
+            <Search className="w-4 h-4 text-[#6B665E] dark:text-[#8A9AB8] absolute start-3 top-2.5" />
             <input
               type="text"
               placeholder={t('common.search')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full ps-9 pe-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-500"
+              className="w-full ps-9 pe-3 py-2 bg-[#F6EFE3] dark:bg-[#071A3D] border border-[#E4D8C5] dark:border-[#203B70] rounded-xl text-xs text-[#2E2A26] dark:text-[#F6EFE3] placeholder-[#6B665E] focus:outline-none focus:border-[#0A2A6B]"
             />
           </div>
 
@@ -145,35 +133,36 @@ export const MenuRecipeModule: React.FC = () => {
                 <div
                   key={p.id}
                   onClick={() => setSelectedProduct(p)}
-                  className={`p-3 rounded-xl border cursor-pointer transition-all ${
+                  className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                     isSelected
-                      ? 'bg-cyan-50 dark:bg-cyan-950/40 border-cyan-500 text-slate-900 dark:text-white shadow-xs'
-                      : 'bg-slate-50/50 dark:bg-slate-950/20 border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700'
+                      ? 'bg-[#F6EFE3] dark:bg-[#071A3D] border-[#FF7A00] shadow-xs'
+                      : 'bg-[#FFFDF8] dark:bg-[#12264E] border-[#E4D8C5] dark:border-[#203B70] hover:border-[#0A2A6B]'
                   }`}
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                      <h4 className="text-xs font-bold text-[#0A2A6B] dark:text-[#F6EFE3]">
                         {p.name}
                       </h4>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-[#6B665E] dark:text-[#8A9AB8]">
                         {p.category} · {p.department}
                       </p>
                     </div>
-                    <span className="font-mono font-black text-xs text-cyan-600 dark:text-cyan-400" dir="ltr">
+                    <span className="font-black text-xs text-[#FF7A00]" dir="ltr">
                       {formatCurrency(p.sellingPrice)}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-200/60 dark:border-slate-800/60 text-[11px]">
-                    <span className="text-slate-400">
-                      BOM: <strong className="font-mono text-slate-700 dark:text-slate-300" dir="ltr">{formatCurrency(p.recipeCost)}</strong>
+                  <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-[#E4D8C5] dark:border-[#203B70] text-[11px]">
+                    <span className="text-[#6B665E] dark:text-[#8A9AB8]">
+                      {isAr ? 'تكلفة الوصفة:' : 'Recipe Cost:'}{' '}
+                      <strong className="text-[#0A2A6B] dark:text-[#F6EFE3]" dir="ltr">{formatCurrency(p.recipeCost)}</strong>
                     </span>
                     <span
-                      className={`font-mono font-bold ${
+                      className={`font-bold ${
                         p.foodCostPercentage <= 30
-                          ? 'text-emerald-500'
-                          : 'text-amber-500'
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-[#FF7A00]'
                       }`}
                     >
                       {t('menu.foodCost')} {p.foodCostPercentage}%
@@ -186,122 +175,129 @@ export const MenuRecipeModule: React.FC = () => {
         </div>
 
         {/* Right Column: Recipe Engine & True Cost Explorer */}
-        <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-5">
+        <div className="lg:col-span-7 bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-2xl p-5 shadow-xs space-y-5">
           {/* Header of Selected Item & Version Selector */}
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-[#E4D8C5] dark:border-[#203B70]">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h3 className="text-lg font-bold text-[#0A2A6B] dark:text-[#F6EFE3]">
                   {selectedProduct.name}
                 </h3>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/10 text-cyan-500 border border-cyan-500/20 font-bold" dir="ltr">
+                <span className="px-2 py-0.5 rounded-lg text-[10px] bg-[#F6EFE3] dark:bg-[#071A3D] text-[#0A2A6B] dark:text-[#F6EFE3] border border-[#E4D8C5] dark:border-[#203B70] font-bold" dir="ltr">
                   {selectedProduct.barcode}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-[#6B665E] dark:text-[#8A9AB8] mt-1">
                 {selectedProduct.category} · {selectedProduct.department} · {t('common.unit')}: {selectedProduct.unit}
               </p>
             </div>
 
-            {/* Version Switcher */}
-            <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800">
-              <History className="w-3.5 h-3.5 text-slate-400 ms-1" />
+            {/* Revision Switcher */}
+            <div className="flex items-center gap-1.5 p-1 bg-[#F6EFE3] dark:bg-[#071A3D] rounded-xl border border-[#E4D8C5] dark:border-[#203B70]">
+              <History className="w-3.5 h-3.5 text-[#6B665E] dark:text-[#8A9AB8] ms-1" />
               {activeRecipe.versions.map((ver) => (
                 <button
                   key={ver.versionNumber}
                   onClick={() => setActiveVersionNumber(ver.versionNumber)}
-                  className={`px-2.5 py-1 text-xs font-semibold rounded-md font-mono transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                     activeVersionNumber === ver.versionNumber
-                      ? 'bg-cyan-600 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-white'
+                      ? 'bg-[#0A2A6B] text-[#FFFDF8] dark:bg-[#F6EFE3] dark:text-[#0A2A6B]'
+                      : 'text-[#6B665E] dark:text-[#8A9AB8] hover:text-[#0A2A6B] dark:hover:text-[#F6EFE3]'
                   }`}
                 >
-                  V{ver.versionNumber}.0
+                  {isAr ? `تعديل ${ver.versionNumber}` : `Rev ${ver.versionNumber}`}
                 </button>
               ))}
             </div>
           </div>
 
           {/* Version Metadata Tag */}
-          <div className="flex items-center justify-between text-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
-            <span className="text-slate-500">
-              {isAr ? 'الإصدار النشط:' : 'Selected Version:'} <strong className="text-slate-800 dark:text-white font-mono">{selectedVersion.versionLabel}</strong> ({selectedVersion.status})
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-3.5 py-2.5 rounded-xl bg-[#F6EFE3] dark:bg-[#071A3D] border border-[#E4D8C5] dark:border-[#203B70]">
+            <span className="text-[#6B665E] dark:text-[#8A9AB8]">
+              {isAr ? 'النسخة المعتمدة:' : 'Selected Revision:'}{' '}
+              <strong className="text-[#0A2A6B] dark:text-[#F6EFE3]">{selectedVersion.versionLabel}</strong>
             </span>
-            <span className="text-cyan-600 dark:text-cyan-400 text-[11px]">
+            <span className="text-[#FF7A00] text-[11px] font-semibold">
               {selectedVersion.changeLogReason}
             </span>
           </div>
 
           {/* Financial Metrics Cards */}
           <div className="grid grid-cols-3 gap-3">
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-center">
-              <span className="text-[11px] text-slate-500 block">{t('menu.sellingPrice')}</span>
-              <span className="text-lg font-black font-mono text-slate-900 dark:text-white" dir="ltr">
+            <div className="p-3.5 rounded-xl bg-[#F6EFE3] dark:bg-[#071A3D] border border-[#E4D8C5] dark:border-[#203B70] text-center">
+              <span className="text-[11px] font-semibold text-[#6B665E] dark:text-[#8A9AB8] block">{t('menu.sellingPrice')}</span>
+              <span className="text-lg font-black text-[#0A2A6B] dark:text-[#F6EFE3]" dir="ltr">
                 {formatCurrency(breakdown.currentSellingPrice)}
               </span>
-              <span className="text-[10px] text-slate-400 block mt-0.5">Menu Price</span>
+              <span className="text-[10px] text-[#6B665E] dark:text-[#8A9AB8] block mt-0.5">
+                {isAr ? 'سعر المنيو' : 'Menu Price'}
+              </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-center">
-              <span className="text-[11px] text-slate-500 block">{isAr ? 'التكلفة الحقيقية الشاملة' : 'True Product Cost'}</span>
-              <span className="text-lg font-black font-mono text-amber-500" dir="ltr">
+            <div className="p-3.5 rounded-xl bg-[#F6EFE3] dark:bg-[#071A3D] border border-[#E4D8C5] dark:border-[#203B70] text-center">
+              <span className="text-[11px] font-semibold text-[#6B665E] dark:text-[#8A9AB8] block">
+                {isAr ? 'التكلفة الشاملة للحصة' : 'Total Portion Cost'}
+              </span>
+              <span className="text-lg font-black text-[#FF7A00]" dir="ltr">
                 {formatCurrency(breakdown.costPerPortion)}
               </span>
-              <span className="text-[10px] text-slate-400 block mt-0.5">
-                {isAr ? 'تشمل العمالة والمنافع' : 'Incl. Labor & Utilities'}
+              <span className="text-[10px] text-[#6B665E] dark:text-[#8A9AB8] block mt-0.5">
+                {isAr ? 'تشمل الخامات والعمالة والطاقة' : 'Incl. Labor & Utilities'}
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-center">
-              <span className="text-[11px] text-slate-500 block">{t('menu.foodCost')} / {t('menu.grossMargin')}</span>
-              <span className={`text-lg font-black font-mono ${breakdown.foodCostPercentage > 32 ? 'text-rose-500' : 'text-emerald-500'}`}>
+            <div className="p-3.5 rounded-xl bg-[#F6EFE3] dark:bg-[#071A3D] border border-[#E4D8C5] dark:border-[#203B70] text-center">
+              <span className="text-[11px] font-semibold text-[#6B665E] dark:text-[#8A9AB8] block">
+                {t('menu.foodCost')}
+              </span>
+              <span className={`text-lg font-black ${breakdown.foodCostPercentage > 32 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                 {breakdown.foodCostPercentage.toFixed(1)}%
               </span>
-              <span className="text-[10px] text-emerald-400 font-semibold block mt-0.5">
+              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-0.5">
                 {breakdown.grossMarginPercentage.toFixed(1)}% {t('menu.grossMargin')}
               </span>
             </div>
           </div>
 
-          {/* Sub-tabs: BOM Table vs True Cost Breakdown vs History */}
-          <div className="flex border-b border-slate-200 dark:border-slate-800 gap-4 text-xs font-bold">
+          {/* Sub-tabs */}
+          <div className="flex border-b border-[#E4D8C5] dark:border-[#203B70] gap-4 text-xs font-bold overflow-x-auto">
             <button
               onClick={() => setActiveTab('bom_table')}
-              className={`pb-2 border-b-2 transition-colors cursor-pointer ${
+              className={`pb-2.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'bom_table'
-                  ? 'border-cyan-500 text-cyan-600 dark:text-cyan-400'
-                  : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                  ? 'border-[#FF7A00] text-[#0A2A6B] dark:text-[#F6EFE3]'
+                  : 'border-transparent text-[#6B665E] dark:text-[#8A9AB8] hover:text-[#0A2A6B] dark:hover:text-[#F6EFE3]'
               }`}
             >
-              {isAr ? 'جدول المكونات المعيارية (BOM)' : 'Ingredients BOM Table'}
+              {isAr ? 'جدول مكونات الطبق' : 'Dish Ingredients'}
             </button>
             <button
               onClick={() => setActiveTab('true_cost_breakdown')}
-              className={`pb-2 border-b-2 transition-colors cursor-pointer ${
+              className={`pb-2.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'true_cost_breakdown'
-                  ? 'border-cyan-500 text-cyan-600 dark:text-cyan-400'
-                  : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                  ? 'border-[#FF7A00] text-[#0A2A6B] dark:text-[#F6EFE3]'
+                  : 'border-transparent text-[#6B665E] dark:text-[#8A9AB8] hover:text-[#0A2A6B] dark:hover:text-[#F6EFE3]'
               }`}
             >
-              {isAr ? 'تفصيل التكلفة الحقيقية (True Cost Breakdown)' : 'True Product Cost Breakdown'}
+              {isAr ? 'تفصيل التكلفة الشاملة للوجبة' : 'Detailed Cost Breakdown'}
             </button>
             <button
               onClick={() => setActiveTab('version_history')}
-              className={`pb-2 border-b-2 transition-colors cursor-pointer ${
+              className={`pb-2.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'version_history'
-                  ? 'border-cyan-500 text-cyan-600 dark:text-cyan-400'
-                  : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                  ? 'border-[#FF7A00] text-[#0A2A6B] dark:text-[#F6EFE3]'
+                  : 'border-transparent text-[#6B665E] dark:text-[#8A9AB8] hover:text-[#0A2A6B] dark:hover:text-[#F6EFE3]'
               }`}
             >
-              {isAr ? 'سجل النسخ والتدقيق' : 'Version History Log'}
+              {isAr ? 'سجل التعديلات السابقة' : 'Revision History'}
             </button>
           </div>
 
-          {/* Tab 1: BOM Table */}
+          {/* Tab 1: Ingredients Table */}
           {activeTab === 'bom_table' && (
-            <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+            <div className="border border-[#E4D8C5] dark:border-[#203B70] rounded-xl overflow-hidden">
               <table className="w-full text-start text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800 font-semibold">
+                <thead className="bg-[#F6EFE3] dark:bg-[#071A3D] text-[#0A2A6B] dark:text-[#F6EFE3] border-b border-[#E4D8C5] dark:border-[#203B70] font-bold">
                   <tr>
                     <th className="py-2.5 px-3 text-start">{t('menu.ingredient')}</th>
                     <th className="py-2.5 px-3 text-end">{t('menu.qty')}</th>
@@ -310,22 +306,22 @@ export const MenuRecipeModule: React.FC = () => {
                     <th className="py-2.5 px-3 text-end">{t('menu.portionCost')}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+                <tbody className="divide-y divide-[#E4D8C5] dark:divide-[#203B70]">
                   {selectedVersion.ingredients.map((ing, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-950/40">
-                      <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-slate-200 text-start">
+                    <tr key={idx} className="hover:bg-[#F6EFE3]/60 dark:hover:bg-[#071A3D]/60">
+                      <td className="py-2.5 px-3 font-bold text-[#0A2A6B] dark:text-[#F6EFE3] text-start">
                         {isAr ? ing.ingredientNameAr : ing.ingredientNameEn}
                       </td>
-                      <td className="py-2.5 px-3 text-end font-mono text-slate-700 dark:text-slate-300" dir="ltr">
+                      <td className="py-2.5 px-3 text-end text-[#2E2A26] dark:text-[#C9D2E8]" dir="ltr">
                         {ing.quantity}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-500 font-mono text-start">
+                      <td className="py-2.5 px-3 text-[#6B665E] dark:text-[#8A9AB8] text-start">
                         {ing.unit}
                       </td>
-                      <td className="py-2.5 px-3 text-end font-mono text-amber-500" dir="ltr">
+                      <td className="py-2.5 px-3 text-end font-bold text-[#FF7A00]" dir="ltr">
                         {(ing.wastePercentage * 100).toFixed(0)}%
                       </td>
-                      <td className="py-2.5 px-3 text-end font-mono font-bold text-slate-900 dark:text-white" dir="ltr">
+                      <td className="py-2.5 px-3 text-end font-bold text-[#0A2A6B] dark:text-[#F6EFE3]" dir="ltr">
                         {formatCurrency(ing.effectiveCost)}
                       </td>
                     </tr>
@@ -335,63 +331,63 @@ export const MenuRecipeModule: React.FC = () => {
             </div>
           )}
 
-          {/* Tab 2: True Cost Breakdown ("From One Drop of Water to Profit") */}
+          {/* Tab 2: Detailed Cost Breakdown */}
           {activeTab === 'true_cost_breakdown' && (
             <div className="space-y-3 text-xs">
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3">
-                <div className="flex justify-between items-center text-slate-400">
-                  <span className="flex items-center gap-1.5">
-                    <Utensils className="w-3.5 h-3.5 text-cyan-400" />
-                    <span>{isAr ? '1. تكلفة المكونات الخام الصافية (شاملة الفاقد):' : '1. Raw Ingredients Net Cost (Adjusted for Waste):'}</span>
+              <div className="p-4 rounded-xl bg-[#F6EFE3] dark:bg-[#071A3D] border border-[#E4D8C5] dark:border-[#203B70] space-y-3">
+                <div className="flex justify-between items-center text-[#2E2A26] dark:text-[#C9D2E8]">
+                  <span className="flex items-center gap-2">
+                    <Utensils className="w-3.5 h-3.5 text-[#FF7A00]" />
+                    <span>{isAr ? '1. تكلفة المكونات الخام (شاملة الفاقد):' : '1. Net Raw Ingredients (incl. Trim):'}</span>
                   </span>
-                  <span className="font-mono font-bold text-slate-200" dir="ltr">
+                  <span className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3]" dir="ltr">
                     {formatCurrency(breakdown.rawIngredientsCost)}
                   </span>
                 </div>
 
-                <div className="flex justify-between items-center text-slate-400">
-                  <span className="flex items-center gap-1.5">
-                    <PackageIcon className="w-3.5 h-3.5 text-blue-400" />
-                    <span>{isAr ? '2. مواد التعبئة والتغليف (علب وأكياس):' : '2. Food Packaging & Wraps:'}</span>
+                <div className="flex justify-between items-center text-[#2E2A26] dark:text-[#C9D2E8]">
+                  <span className="flex items-center gap-2">
+                    <PackageIcon className="w-3.5 h-3.5 text-[#0A2A6B] dark:text-[#F6EFE3]" />
+                    <span>{isAr ? '2. مواد التعبئة والتغليف:' : '2. Packaging & Containers:'}</span>
                   </span>
-                  <span className="font-mono font-bold text-slate-200" dir="ltr">
+                  <span className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3]" dir="ltr">
                     {formatCurrency(breakdown.packagingCost)}
                   </span>
                 </div>
 
-                <div className="flex justify-between items-center text-slate-400">
-                  <span className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-purple-400" />
-                    <span>{isAr ? '3. العمالة المباشرة (15 دقيقة تحضير × $15/ساعة):' : '3. Direct Kitchen Labor (15 mins @ $15/hr):'}</span>
+                <div className="flex justify-between items-center text-[#2E2A26] dark:text-[#C9D2E8]">
+                  <span className="flex items-center gap-2">
+                    <Clock className="w-3.5 h-3.5 text-[#0A2A6B] dark:text-[#F6EFE3]" />
+                    <span>{isAr ? '3. العمالة المباشرة (15 دقيقة تحضير):' : '3. Direct Kitchen Labor (15 mins):'}</span>
                   </span>
-                  <span className="font-mono font-bold text-slate-200" dir="ltr">
+                  <span className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3]" dir="ltr">
                     {formatCurrency(breakdown.directLaborCost)}
                   </span>
                 </div>
 
-                <div className="flex justify-between items-center text-slate-400">
-                  <span className="flex items-center gap-1.5">
-                    <Droplet className="w-3.5 h-3.5 text-cyan-500" />
-                    <span>{isAr ? '4. استهلاك المنافع والمرافق (مياه $0.14، كهرباء $0.38، غاز $0.32):' : '4. Utility Absorption (Water $0.14, Power $0.38, Gas $0.32):'}</span>
+                <div className="flex justify-between items-center text-[#2E2A26] dark:text-[#C9D2E8]">
+                  <span className="flex items-center gap-2">
+                    <Droplet className="w-3.5 h-3.5 text-[#0A2A6B] dark:text-[#F6EFE3]" />
+                    <span>{isAr ? '4. استهلاك المياه والكهرباء والغاز:' : '4. Water, Power & Cooking Gas:'}</span>
                   </span>
-                  <span className="font-mono font-bold text-cyan-400" dir="ltr">
+                  <span className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3]" dir="ltr">
                     {formatCurrency(breakdown.utilitiesAllocation.water + breakdown.utilitiesAllocation.electricity + breakdown.utilitiesAllocation.gas)}
                   </span>
                 </div>
 
-                <div className="flex justify-between items-center text-slate-400">
-                  <span className="flex items-center gap-1.5">
-                    <Scale className="w-3.5 h-3.5 text-amber-500" />
-                    <span>{isAr ? '5. المواد الاستهلاكية ونظافة المحطة:' : '5. Station Consumables & Sanitation:'}</span>
+                <div className="flex justify-between items-center text-[#2E2A26] dark:text-[#C9D2E8]">
+                  <span className="flex items-center gap-2">
+                    <Scale className="w-3.5 h-3.5 text-[#FF7A00]" />
+                    <span>{isAr ? '5. مواد النظافة والتشغيل للمطبخ:' : '5. Kitchen Consumables & Cleaning:'}</span>
                   </span>
-                  <span className="font-mono font-bold text-slate-200" dir="ltr">
+                  <span className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3]" dir="ltr">
                     {formatCurrency(breakdown.consumablesCost)}
                   </span>
                 </div>
 
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-sm font-bold text-slate-900 dark:text-white">
-                  <span>{isAr ? 'إجمالي التكلفة الحقيقية للحصة:' : 'Total True Cost Per Portion:'}</span>
-                  <span className="font-mono text-cyan-400 font-black text-base" dir="ltr">
+                <div className="pt-2.5 border-t border-[#E4D8C5] dark:border-[#203B70] flex justify-between items-center text-sm font-black text-[#0A2A6B] dark:text-[#F6EFE3]">
+                  <span>{isAr ? 'إجمالي التكلفة الفعلية للوجبة:' : 'Total Portion Cost:'}</span>
+                  <span className="text-[#FF7A00] text-base" dir="ltr">
                     {formatCurrency(breakdown.costPerPortion)}
                   </span>
                 </div>
@@ -399,28 +395,34 @@ export const MenuRecipeModule: React.FC = () => {
             </div>
           )}
 
-          {/* Tab 3: Version History Log */}
+          {/* Tab 3: Revision History Log */}
           {activeTab === 'version_history' && (
             <div className="space-y-2 text-xs">
               {activeRecipe.versions.map((v) => (
                 <div
                   key={v.versionNumber}
-                  className="p-3 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                  className="p-3.5 bg-[#F6EFE3] dark:bg-[#071A3D] rounded-xl border border-[#E4D8C5] dark:border-[#203B70] flex items-center justify-between"
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold font-mono text-cyan-400">{v.versionLabel}</span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded uppercase font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                      <span className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3]">{v.versionLabel}</span>
+                      <span className="text-[10px] px-2 py-0.5 rounded-lg font-bold bg-[#FFFDF8] dark:bg-[#12264E] text-[#0A2A6B] dark:text-[#F6EFE3] border border-[#E4D8C5] dark:border-[#203B70]">
                         {v.status}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-0.5">{v.changeLogReason}</p>
-                    <span className="text-[10px] text-slate-400">By: {v.authorUsername} · Effective: {v.effectiveFrom}</span>
+                    <p className="text-[11px] text-[#6B665E] dark:text-[#8A9AB8] mt-0.5">{v.changeLogReason}</p>
+                    <span className="text-[10px] text-[#6B665E] dark:text-[#8A9AB8]">
+                      {isAr ? 'بواسطة:' : 'By:'} {v.authorUsername} · {v.effectiveFrom}
+                    </span>
                   </div>
 
-                  <div className="text-end font-mono">
-                    <span className="font-bold text-white" dir="ltr">{formatCurrency(v.costBreakdown.costPerPortion)}</span>
-                    <span className="block text-[10px] text-slate-500">Portion Cost</span>
+                  <div className="text-end">
+                    <span className="font-black text-[#0A2A6B] dark:text-[#F6EFE3]" dir="ltr">
+                      {formatCurrency(v.costBreakdown.costPerPortion)}
+                    </span>
+                    <span className="block text-[10px] text-[#6B665E] dark:text-[#8A9AB8]">
+                      {isAr ? 'تكلفة الحصة' : 'Portion Cost'}
+                    </span>
                   </div>
                 </div>
               ))}
@@ -431,15 +433,15 @@ export const MenuRecipeModule: React.FC = () => {
 
       {/* New Version Modal */}
       {isNewVersionModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs animate-fade-in">
-          <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-5 text-slate-100 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 className="font-bold text-sm">
-                {isAr ? 'إصدار نسخة جديدة من الوصفة (V3.0)' : 'Create New Recipe Version (V3.0)'}
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#071A3D]/60 backdrop-blur-xs animate-fade-in">
+          <div className="w-full max-w-md bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-2xl shadow-2xl p-5 text-[#2E2A26] dark:text-[#C9D2E8] space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E4D8C5] dark:border-[#203B70]">
+              <h3 className="font-bold text-sm text-[#0A2A6B] dark:text-[#F6EFE3]">
+                {isAr ? 'اعتماد تحديث جديد للوصفة' : 'Save New Recipe Revision'}
               </h3>
               <button
                 onClick={() => setIsNewVersionModalOpen(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-[#6B665E] dark:text-[#8A9AB8] hover:text-[#0A2A6B] dark:hover:text-[#F6EFE3] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -447,53 +449,53 @@ export const MenuRecipeModule: React.FC = () => {
 
             <form onSubmit={handleCreateVersionSubmit} className="space-y-3 text-xs">
               <div>
-                <label className="text-[11px] text-slate-400 block mb-1 font-semibold">
-                  {isAr ? 'سبب التعديل والتحديث (يسجل في سجل التدقيق):' : 'Reason for Versioning (Audit Trail):'}
+                <label className="text-[11px] text-[#0A2A6B] dark:text-[#F6EFE3] block mb-1 font-bold">
+                  {isAr ? 'سبب التعديل والتحديث:' : 'Reason for Update:'}
                 </label>
                 <textarea
                   rows={2}
                   required
                   placeholder={
                     isAr
-                      ? 'مثال: تحديث أسعار مورد اللحوم الأخير وتعديل وزن الحصة...'
-                      : 'e.g. Updated beef purveyor pricing and portion realignment...'
+                      ? 'مثال: تحديث أسعار اللحوم الأخير وتعديل وزن الحصة...'
+                      : 'e.g. Updated supplier meat prices and adjusted portion size...'
                   }
                   value={changeReason}
                   onChange={(e) => setChangeReason(e.target.value)}
-                  className="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-lg text-white text-xs"
+                  className="w-full p-2.5 bg-[#F6EFE3] dark:bg-[#071A3D] border border-[#E4D8C5] dark:border-[#203B70] rounded-xl text-[#2E2A26] dark:text-[#F6EFE3] text-xs focus:outline-none focus:border-[#0A2A6B]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-400 block mb-1 font-semibold">
-                  {isAr ? 'سعر البيع المقترح في القائمة ($):' : 'Proposed Menu Selling Price ($):'}
+                <label className="text-[11px] text-[#0A2A6B] dark:text-[#F6EFE3] block mb-1 font-bold">
+                  {isAr ? 'سعر البيع المقترح في المنيو:' : 'Proposed Menu Price:'}
                 </label>
                 <input
                   type="number"
                   step="0.5"
                   value={newSellingPrice}
                   onChange={(e) => setNewSellingPrice(Number(e.target.value))}
-                  className="w-full p-2 bg-slate-950 border border-slate-700 rounded-lg text-white font-mono"
+                  className="w-full p-2.5 bg-[#F6EFE3] dark:bg-[#071A3D] border border-[#E4D8C5] dark:border-[#203B70] rounded-xl text-[#0A2A6B] dark:text-[#F6EFE3] font-bold"
                 />
               </div>
 
-              <div className="p-2.5 bg-cyan-950/30 border border-cyan-500/30 rounded-lg text-[11px] text-cyan-300">
+              <div className="p-3 bg-[#FFF5EC] dark:bg-[#2A1B12] border border-[#FF7A00]/40 rounded-xl text-[11px] text-[#2E2A26] dark:text-[#F6EFE3]">
                 {isAr
-                  ? 'سيتم حفظ النسخة السابقة V2.0 بشكل دائم وغير قابل للتعديل للحفاظ على دقة التكاليف التاريخية.'
-                  : 'Previous versions remain immutable to preserve historical audit trail accuracy.'}
+                  ? 'سيتم الاحتفاظ بسجل النسخ السابقة للرجوع إليها عند مراجعة تقارير التكاليف التاريخية.'
+                  : 'Previous recipe records stay saved for historical cost comparison.'}
               </div>
 
               <div className="flex gap-2 pt-2">
                 <button
                   type="submit"
-                  className="flex-1 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg font-bold cursor-pointer"
+                  className="flex-1 py-2.5 bg-[#FF7A00] hover:bg-[#E66E00] text-[#FFFDF8] rounded-xl font-bold cursor-pointer"
                 >
-                  {isAr ? 'اعتماد وحفظ النسخة الجديدة' : 'Approve & Save Version'}
+                  {isAr ? 'اعتماد وحفظ التحديث' : 'Approve & Save'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsNewVersionModalOpen(false)}
-                  className="px-3 py-2 bg-slate-800 text-slate-300 rounded-lg"
+                  className="px-4 py-2.5 bg-[#F6EFE3] dark:bg-[#071A3D] border border-[#E4D8C5] dark:border-[#203B70] text-[#0A2A6B] dark:text-[#F6EFE3] rounded-xl font-bold cursor-pointer"
                 >
                   {isAr ? 'إلغاء' : 'Cancel'}
                 </button>

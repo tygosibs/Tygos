@@ -33,7 +33,28 @@ export type BusinessType =
   | 'food_beverage_outlet'
   | 'other';
 
-export type EstablishmentStatus = 'active' | 'suspended' | 'blocked' | 'trial';
+export type EstablishmentStatus =
+  | 'pending_approval'
+  | 'active'
+  | 'trial'
+  | 'suspended'
+  | 'blocked'
+  | 'rejected';
+
+export interface BranchRecord {
+  id: string;
+  establishmentId: string;
+  code: string;
+  name: string;
+  city: string;
+  address: string;
+  managerName?: string;
+  phone?: string;
+  status: 'pending_approval' | 'active' | 'rejected';
+  requestedAt: string;
+  approvedAt?: string;
+  isMain?: boolean;
+}
 
 export interface Establishment {
   id: string;
@@ -61,6 +82,7 @@ export interface Establishment {
   status: EstablishmentStatus;
   createdAt: string;
   lastActivity: string;
+  branches?: BranchRecord[];
 }
 
 export interface User {
@@ -259,7 +281,7 @@ export interface JournalEntry {
   debitAccount: string;
   creditAccount: string;
   amount: number;
-  sourceModule: 'POS' | 'Inventory' | 'Purchasing' | 'Payroll' | 'Manual';
+  sourceModule: 'POS' | 'Sofra QR' | 'Inventory' | 'Purchasing' | 'Payroll' | 'Manual';
 }
 
 export interface TaxRecord {

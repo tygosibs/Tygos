@@ -10,13 +10,16 @@ export interface ColorTokens {
   card: string;
   border: string;
   borderSubtle: string;
+  heading: string;
   textPrimary: string;
   textSecondary: string;
   textMuted: string;
   primary: string;
+  primaryText: string;
   primaryHover: string;
   secondary: string;
-  accent: string;
+  accent: string; // Orange CTA #FF7A00 (Max 10%)
+  aiGlow: string; // Cyan #00BFFF (Small AI dots / eye accent only)
   success: string;
   successBg: string;
   warning: string;
@@ -35,58 +38,66 @@ export const TYGOS_DESIGN_TOKENS: {
   dark: ColorTokens;
   light: ColorTokens;
 } = {
-  dark: {
-    background: '#070b14', // Deep Midnight Navy
-    surface: '#0d1527', // Dark structural surface
-    surfaceElevated: '#131d36', // Elevated card surface
-    card: '#0f172a',
-    border: '#1e293b',
-    borderSubtle: '#15203b',
-    textPrimary: '#f8fafc',
-    textSecondary: '#94a3b8',
-    textMuted: '#64748b',
-    primary: '#00e5ff', // Electric Cyan
-    primaryHover: '#00cde6',
-    secondary: '#0070f3', // Digital Blue
-    accent: '#f59e0b', // Amber/Orange
-    success: '#10b981', // Emerald Green
-    successBg: 'rgba(16, 185, 129, 0.1)',
-    warning: '#f59e0b',
-    warningBg: 'rgba(245, 158, 11, 0.1)',
-    danger: '#f43f5e',
-    dangerBg: 'rgba(244, 63, 94, 0.1)',
-    info: '#0ea5e9',
-    infoBg: 'rgba(14, 165, 233, 0.1)',
-    inputBg: '#050811',
-    inputBorder: '#1e293b',
-    sidebarBg: '#0b1222',
-    headerBg: 'rgba(11, 18, 34, 0.95)',
-  },
+  // Day Mode (60% #F6EFE3 Beige Creamy, 30% #0A2A6B Navy Royal Dark, 10% #FF7A00 Orange)
   light: {
-    background: '#f8fafc', // Clean Soft Neutral
-    surface: '#ffffff', // Crisp White
-    surfaceElevated: '#ffffff',
-    card: '#ffffff',
-    border: '#e2e8f0',
-    borderSubtle: '#f1f5f9',
-    textPrimary: '#0f172a', // Deep Navy Typography
-    textSecondary: '#475569',
-    textMuted: '#94a3b8',
-    primary: '#0284c7', // Refined Accessible Cyan/Blue
-    primaryHover: '#0369a1',
-    secondary: '#2563eb',
-    accent: '#d97706',
-    success: '#059669',
-    successBg: '#ecfdf5',
-    warning: '#d97706',
-    warningBg: '#fffbeb',
-    danger: '#e11d48',
-    dangerBg: '#fff1f2',
-    info: '#0284c7',
-    infoBg: '#f0f9ff',
-    inputBg: '#f8fafc',
-    inputBorder: '#cbd5e1',
-    sidebarBg: '#ffffff',
-    headerBg: 'rgba(255, 255, 255, 0.95)',
+    background: '#F6EFE3', // 60% Beige Creamy
+    surface: '#FFFDF8', // Warm White Card
+    surfaceElevated: '#FFFDF8',
+    card: '#FFFDF8',
+    border: '#E4D8C5',
+    borderSubtle: '#EFE6D8',
+    heading: '#0A2A6B', // 30% Royal Dark Navy
+    textPrimary: '#2E2A26', // Dark Warm Body
+    textSecondary: '#6B665E', // Secondary Warm Muted
+    textMuted: '#8B847A',
+    primary: '#0A2A6B', // Navy Button
+    primaryText: '#FFFDF8', // White text on Navy button
+    primaryHover: '#10398C',
+    secondary: '#12264E',
+    accent: '#FF7A00', // 10% CTA Orange
+    aiGlow: '#00BFFF', // Small AI indicator dot only
+    success: '#15803D',
+    successBg: '#ECFDF3',
+    warning: '#D97706',
+    warningBg: '#FFF8EB',
+    danger: '#B91C1C',
+    dangerBg: '#FEF2F2',
+    info: '#0A2A6B',
+    infoBg: '#EEF2FA',
+    inputBg: '#F6EFE3',
+    inputBorder: '#D8CBB7',
+    sidebarBg: '#FFFDF8',
+    headerBg: 'rgba(255, 253, 248, 0.96)',
+  },
+  // Night Mode (#071A3D Deep Night Navy, #12264E Navy Card, #F6EFE3 Beige Headings, #FF7A00 Orange CTA)
+  dark: {
+    background: '#071A3D', // Deep Night Navy
+    surface: '#12264E', // Navy Card
+    surfaceElevated: '#173062',
+    card: '#12264E',
+    border: '#203B70',
+    borderSubtle: '#18305E',
+    heading: '#F6EFE3', // High contrast Beige Creamy on Navy
+    textPrimary: '#C9D2E8', // Light Blue-Grey Body
+    textSecondary: '#8A9AB8', // Secondary Night Text
+    textMuted: '#6D80A4',
+    primary: '#F6EFE3', // Beige Button in Night Mode
+    primaryText: '#0A2A6B', // Navy Text on Beige Button
+    primaryHover: '#FFFDF8',
+    secondary: '#0A2A6B',
+    accent: '#FF7A00', // 10% CTA Orange
+    aiGlow: '#00BFFF', // Small AI indicator dot only
+    success: '#34D399',
+    successBg: 'rgba(52, 211, 153, 0.14)',
+    warning: '#FBBF24',
+    warningBg: 'rgba(251, 191, 36, 0.14)',
+    danger: '#FB7185',
+    dangerBg: 'rgba(251, 113, 133, 0.14)',
+    info: '#00BFFF',
+    infoBg: 'rgba(0, 191, 255, 0.12)',
+    inputBg: '#071A3D',
+    inputBorder: '#24417A',
+    sidebarBg: '#0D1F44',
+    headerBg: 'rgba(13, 31, 68, 0.96)',
   },
 };

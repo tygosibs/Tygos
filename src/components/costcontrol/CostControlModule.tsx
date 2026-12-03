@@ -5,18 +5,8 @@
 
 import React, { useState } from 'react';
 import {
-  Scale,
-  TrendingDown,
-  TrendingUp,
-  AlertTriangle,
-  FileSpreadsheet,
-  Calendar,
-  Filter,
-  DollarSign,
   PieChart,
   Sliders,
-  Sparkles,
-  HelpCircle,
   Lightbulb,
 } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext.tsx';
@@ -26,7 +16,7 @@ import { MOCK_COST_KPIS } from '../../data/mockData.ts';
 import { TheoreticalVsActualVariance } from '../../domain/types.ts';
 
 export const CostControlModule: React.FC = () => {
-  const { t, formatCurrency, formatNumber, language } = useI18n();
+  const { t, formatCurrency, language } = useI18n();
   const { setActiveView } = useAuth();
   const {
     consumptionVariances,
@@ -35,7 +25,7 @@ export const CostControlModule: React.FC = () => {
     setIsAssistantOpen,
     sendAssistantQuery,
   } = useBusiness();
-  const [selectedCostCenter, setSelectedCostCenter] = useState<string>('All');
+  const [selectedCostCenter, setSelectedCostCenter] = useState<string>('ALL');
   const [selectedVariance, setSelectedVariance] = useState<TheoreticalVsActualVariance | null>(
     consumptionVariances[0] || null
   );
@@ -44,21 +34,21 @@ export const CostControlModule: React.FC = () => {
 
   const costCenters = [
     { name: t('common.all'), code: 'ALL' },
-    { name: 'Kitchen Hot Line', code: 'CC-01' },
-    { name: 'Butchery & Meat Prep', code: 'CC-02' },
-    { name: 'Lounge Bar & Mixology', code: 'CC-03' },
-    { name: 'Artisan Bakehouse & Pastry', code: 'CC-04' },
+    { name: isAr ? 'المطبخ الساخن' : 'Kitchen Hot Line', code: 'CC-01' },
+    { name: isAr ? 'تجهيز اللحوم' : 'Butchery & Prep', code: 'CC-02' },
+    { name: isAr ? 'البار والمشروبات' : 'Lounge & Bar', code: 'CC-03' },
+    { name: isAr ? 'المخبز والحلويات' : 'Bakehouse & Pastry', code: 'CC-04' },
   ];
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#0A2A6B] dark:text-[#F6EFE3]">
             {t('cost.title')}
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-[#6B665E] dark:text-[#8A9AB8] mt-1">
             {t('cost.subtitle')}
           </p>
         </div>
@@ -69,27 +59,27 @@ export const CostControlModule: React.FC = () => {
               setSelectedDiagnosticId('why_food_cost_increased');
               setActiveView('dashboard');
             }}
-            className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 text-xs font-bold rounded-xl bg-[#F6EFE3] dark:bg-[#071A3D] text-[#0A2A6B] dark:text-[#F6EFE3] border border-[#E4D8C5] dark:border-[#203B70] hover:border-[#FF7A00] transition-colors flex items-center gap-1.5 cursor-pointer"
           >
-            <PieChart className="w-4 h-4 text-cyan-400" />
-            <span>{isAr ? 'تشخيص أسباب التكلفة (القسم 12)' : 'Section 12 Cost Diagnostics'}</span>
+            <PieChart className="w-4 h-4 text-[#FF7A00]" />
+            <span>{isAr ? 'تحليل أسباب التكلفة والأرباح' : 'Profit & Cost Diagnostics'}</span>
           </button>
           <button
             onClick={() => setIsSimulationModalOpen(true)}
-            className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="px-3.5 py-2 text-xs font-bold rounded-xl bg-[#0A2A6B] hover:bg-[#082258] text-[#FFFDF8] dark:bg-[#F6EFE3] dark:hover:bg-[#E9DEC8] dark:text-[#0A2A6B] transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <Sliders className="w-4 h-4" />
-            <span>{isAr ? 'محاكاة التكلفة (What-If)' : 'Cost Simulation'}</span>
+            <span>{isAr ? 'حاسبة اختبار الأسعار والأرباح' : 'Price & Margin Calculator'}</span>
           </button>
           <button
             onClick={() => {
               setIsAssistantOpen(true);
-              sendAssistantQuery(isAr ? 'ليه الـ Food Cost زاد؟' : 'Why did food cost increase?');
+              sendAssistantQuery(isAr ? 'لماذا زادت تكلفة الطعام؟' : 'Why did food cost increase?');
             }}
-            className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 text-xs font-bold rounded-xl bg-[#FF7A00] hover:bg-[#E66E00] text-[#FFFDF8] transition-colors flex items-center gap-1.5 cursor-pointer"
           >
-            <Sparkles className="w-4 h-4 text-cyan-500" />
-            <span>{isAr ? 'تحليل الذكاء التشغيلي' : 'AI Analysis'}</span>
+            <span className="w-2 h-2 rounded-full bg-[#00BFFF]" />
+            <span>{isAr ? 'اسأل تايجوس' : 'Ask TYGOS'}</span>
           </button>
         </div>
       </div>
@@ -99,33 +89,33 @@ export const CostControlModule: React.FC = () => {
         {MOCK_COST_KPIS.map((kpi, idx) => (
           <div
             key={idx}
-            className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs"
+            className="p-4 rounded-2xl bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] shadow-xs"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">{kpi.title}</span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-[#6B665E] dark:text-[#8A9AB8]">{kpi.title}</span>
               <span
-                className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                className={`px-2 py-0.5 rounded-lg text-[10px] font-bold ${
                   kpi.status === 'normal'
-                    ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
-                    : 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                    : 'bg-[#FFF5EC] dark:bg-[#2A1B12] text-[#FF7A00] border border-[#FF7A00]/40'
                 }`}
               >
-                {kpi.status}
+                {kpi.status === 'normal' ? (isAr ? 'مستقر' : 'Normal') : (isAr ? 'يحتاج متابعة' : 'Attention')}
               </span>
             </div>
 
             <div className="flex items-baseline gap-2 mt-2">
-              <span className="text-2xl font-black font-mono text-slate-900 dark:text-white">
+              <span className="text-2xl font-black text-[#0A2A6B] dark:text-[#F6EFE3]" dir="ltr">
                 {kpi.currentPercent}%
               </span>
-              <span className="text-xs text-slate-400 font-mono">
-                Target: {kpi.targetPercent}%
+              <span className="text-xs text-[#6B665E] dark:text-[#8A9AB8]">
+                {isAr ? 'المستهدف:' : 'Target:'} {kpi.targetPercent}%
               </span>
             </div>
 
-            <div className="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-              <span>MTD:</span>
-              <span className="font-mono font-semibold text-slate-700 dark:text-slate-300" dir="ltr">
+            <div className="mt-2 pt-2 border-t border-[#E4D8C5] dark:border-[#203B70] flex items-center justify-between text-xs text-[#6B665E] dark:text-[#8A9AB8]">
+              <span>{isAr ? 'إجمالي الشهر:' : 'Month to Date:'}</span>
+              <span className="font-bold text-[#2E2A26] dark:text-[#F6EFE3]" dir="ltr">
                 {formatCurrency(kpi.monthlyAmount)}
               </span>
             </div>
@@ -134,16 +124,16 @@ export const CostControlModule: React.FC = () => {
       </div>
 
       {/* Theoretical vs Actual Consumption Table */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-2xl shadow-xs overflow-hidden">
+        <div className="p-4 border-b border-[#E4D8C5] dark:border-[#203B70] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+            <h3 className="text-sm font-bold text-[#0A2A6B] dark:text-[#F6EFE3]">
               {t('cost.theoreticalVsActual')}
             </h3>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[#6B665E] dark:text-[#8A9AB8] mt-0.5">
               {isAr
-                ? 'مقارنة استهلاك المبيعات النظري (الوصفات) بالصرف الفعلي من المستودع وتشخيص أسباب الانحراف.'
-                : 'Comparing theoretical POS sales recipe consumption with actual warehouse stock issues.'}
+                ? 'مقارنة استهلاك المبيعات المتوقع وفق الوصفات بالصرف الفعلي من المستودع لمعرفة أسباب الفروقات.'
+                : 'Comparing expected recipe consumption from sales against actual stock withdrawals.'}
             </p>
           </div>
 
@@ -152,10 +142,10 @@ export const CostControlModule: React.FC = () => {
               <button
                 key={cc.code}
                 onClick={() => setSelectedCostCenter(cc.code)}
-                className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap ${
                   selectedCostCenter === cc.code
-                    ? 'bg-slate-900 text-white dark:bg-cyan-500 dark:text-slate-950'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-white'
+                    ? 'bg-[#0A2A6B] text-[#FFFDF8] dark:bg-[#F6EFE3] dark:text-[#0A2A6B]'
+                    : 'bg-[#F6EFE3] dark:bg-[#071A3D] text-[#6B665E] dark:text-[#8A9AB8] hover:text-[#0A2A6B] dark:hover:text-[#F6EFE3]'
                 }`}
               >
                 {cc.name}
@@ -166,7 +156,7 @@ export const CostControlModule: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-start text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-950/60 text-slate-500 border-b border-slate-200 dark:border-slate-800 font-semibold">
+            <thead className="bg-[#F6EFE3] dark:bg-[#071A3D] text-[#0A2A6B] dark:text-[#F6EFE3] border-b border-[#E4D8C5] dark:border-[#203B70] font-bold">
               <tr>
                 <th className="py-3 px-4 text-start">{t('menu.ingredient')}</th>
                 <th className="py-3 px-3 text-start">{t('common.unit')}</th>
@@ -175,10 +165,10 @@ export const CostControlModule: React.FC = () => {
                 <th className="py-3 px-3 text-end">{t('cost.varianceQty')}</th>
                 <th className="py-3 px-3 text-end">{t('cost.varianceValue')}</th>
                 <th className="py-3 px-3 text-end">{t('cost.waste')}</th>
-                <th className="py-3 px-4 text-center">{isAr ? 'التشخيص والتوصية' : 'Diagnosis'}</th>
+                <th className="py-3 px-4 text-center">{isAr ? 'السبب المرجح' : 'Likely Cause'}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+            <tbody className="divide-y divide-[#E4D8C5] dark:divide-[#203B70]">
               {consumptionVariances.map((v) => {
                 const isSelected = selectedVariance?.ingredientId === v.ingredientId;
                 return (
@@ -187,33 +177,33 @@ export const CostControlModule: React.FC = () => {
                     onClick={() => setSelectedVariance(v)}
                     className={`cursor-pointer transition-colors ${
                       isSelected
-                        ? 'bg-cyan-50/70 dark:bg-cyan-950/40'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/30'
+                        ? 'bg-[#F6EFE3] dark:bg-[#071A3D]'
+                        : 'hover:bg-[#F6EFE3]/60 dark:hover:bg-[#071A3D]/60'
                     }`}
                   >
-                    <td className="py-3 px-4 font-semibold text-slate-900 dark:text-slate-200 text-start">
+                    <td className="py-3 px-4 font-bold text-[#0A2A6B] dark:text-[#F6EFE3] text-start">
                       {isAr ? v.ingredientNameAr : v.ingredientNameEn}
                     </td>
-                    <td className="py-3 px-3 font-mono text-slate-500 text-start">
+                    <td className="py-3 px-3 text-[#6B665E] dark:text-[#8A9AB8] text-start">
                       {v.unit}
                     </td>
-                    <td className="py-3 px-3 text-end font-mono text-slate-700 dark:text-slate-300" dir="ltr">
+                    <td className="py-3 px-3 text-end text-[#2E2A26] dark:text-[#C9D2E8]" dir="ltr">
                       {v.theoreticalConsumption}
                     </td>
-                    <td className="py-3 px-3 text-end font-mono text-slate-700 dark:text-slate-300" dir="ltr">
+                    <td className="py-3 px-3 text-end text-[#2E2A26] dark:text-[#C9D2E8]" dir="ltr">
                       {v.actualConsumption}
                     </td>
-                    <td className="py-3 px-3 text-end font-mono font-bold text-amber-500" dir="ltr">
+                    <td className="py-3 px-3 text-end font-bold text-[#FF7A00]" dir="ltr">
                       +{v.varianceQuantity.toFixed(1)}
                     </td>
-                    <td className="py-3 px-3 text-end font-mono font-bold text-rose-500" dir="ltr">
+                    <td className="py-3 px-3 text-end font-bold text-rose-600 dark:text-rose-400" dir="ltr">
                       {formatCurrency(v.varianceCostValue)}
                     </td>
-                    <td className="py-3 px-3 text-end font-mono text-slate-500" dir="ltr">
+                    <td className="py-3 px-3 text-end text-[#6B665E] dark:text-[#8A9AB8]" dir="ltr">
                       {v.recordedWasteQuantity} {v.unit}
                     </td>
                     <td className="py-3 px-4 text-center">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-500 border border-rose-500/30">
+                      <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-[#FFF5EC] dark:bg-[#2A1B12] text-[#FF7A00] border border-[#FF7A00]/40">
                         {v.potentialCauses[0]?.cause.replace('_', ' ') || 'Variance'}
                       </span>
                     </td>
@@ -226,17 +216,17 @@ export const CostControlModule: React.FC = () => {
 
         {/* Selected Variance Root Cause Deep Dive Card */}
         {selectedVariance && (
-          <div className="p-4 bg-slate-50 dark:bg-slate-950/80 border-t border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+          <div className="p-5 bg-[#F6EFE3] dark:bg-[#071A3D] border-t border-[#E4D8C5] dark:border-[#203B70] space-y-4 text-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Lightbulb className="w-4 h-4 text-amber-500" />
-                <span className="font-bold text-slate-900 dark:text-white">
-                  {isAr ? 'تحليل الأسباب المحتملة للانحراف:' : 'Variance Potential Root Causes:'}{' '}
+                <Lightbulb className="w-4 h-4 text-[#FF7A00]" />
+                <span className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3]">
+                  {isAr ? 'تحليل أسباب الفرق لصنف:' : 'Variance Details for:'}{' '}
                   {isAr ? selectedVariance.ingredientNameAr : selectedVariance.ingredientNameEn}
                 </span>
               </div>
-              <span className="font-mono text-rose-500 font-bold" dir="ltr">
-                Impact: {formatCurrency(selectedVariance.varianceCostValue)} (+{selectedVariance.variancePercentage.toFixed(1)}%)
+              <span className="font-bold text-rose-600 dark:text-rose-400" dir="ltr">
+                {isAr ? 'الأثر المالي:' : 'Impact:'} {formatCurrency(selectedVariance.varianceCostValue)} (+{selectedVariance.variancePercentage.toFixed(1)}%)
               </span>
             </div>
 
@@ -244,26 +234,28 @@ export const CostControlModule: React.FC = () => {
               {selectedVariance.potentialCauses.map((pc, idx) => (
                 <div
                   key={idx}
-                  className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800/80 space-y-1"
+                  className="p-3.5 bg-[#FFFDF8] dark:bg-[#12264E] rounded-xl border border-[#E4D8C5] dark:border-[#203B70] space-y-1.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-800 dark:text-slate-200 uppercase font-mono text-[10px]">
+                    <span className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3] text-[11px]">
                       {pc.cause.replace('_', ' ')}
                     </span>
-                    <span className="font-mono font-bold text-cyan-500 text-[11px]" dir="ltr">
-                      {pc.probabilityScore}% Probability
+                    <span className="font-bold text-[#FF7A00] text-[11px]" dir="ltr">
+                      {pc.probabilityScore}%
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <p className="text-[11px] text-[#6B665E] dark:text-[#8A9AB8] leading-relaxed">
                     {isAr ? pc.evidenceNotesAr : pc.evidenceNotesEn}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="p-3 bg-cyan-50 dark:bg-cyan-950/30 rounded-xl border border-cyan-200 dark:border-cyan-500/30 text-slate-700 dark:text-cyan-300 text-[11px] flex items-center justify-between">
-              <span>
-                <strong>{isAr ? 'الإجراء الرقابي الموصى به:' : 'Recommended Action:'}</strong>{' '}
+            <div className="p-3.5 bg-[#FFFDF8] dark:bg-[#12264E] rounded-xl border border-[#E4D8C5] dark:border-[#203B70] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-[11px] text-[#2E2A26] dark:text-[#C9D2E8]">
+                <strong className="text-[#0A2A6B] dark:text-[#F6EFE3]">
+                  {isAr ? 'الإجراء الموصى به:' : 'Recommended Action:'}
+                </strong>{' '}
                 {isAr ? selectedVariance.recommendedAuditActionAr : selectedVariance.recommendedAuditActionEn}
               </span>
               <button
@@ -275,9 +267,10 @@ export const CostControlModule: React.FC = () => {
                       : `Why is there variance in ${selectedVariance.ingredientNameEn}?`
                   );
                 }}
-                className="px-2.5 py-1 rounded-md bg-cyan-600 text-white font-bold text-[10px] cursor-pointer hover:bg-cyan-500 shrink-0 ms-2"
+                className="px-3.5 py-1.5 rounded-xl bg-[#FF7A00] hover:bg-[#E66E00] text-[#FFFDF8] font-bold text-xs cursor-pointer shrink-0 flex items-center gap-1.5 self-start sm:self-auto"
               >
-                {isAr ? 'اسأل TYGOS' : 'Ask TYGOS'}
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00BFFF]" />
+                <span>{isAr ? 'اسأل تايجوس' : 'Ask TYGOS'}</span>
               </button>
             </div>
           </div>

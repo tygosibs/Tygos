@@ -24,32 +24,37 @@ import { TaxModule } from './components/tax/TaxModule.tsx';
 import { HrModule } from './components/hr/HrModule.tsx';
 import { CrmModule } from './components/crm/CrmModule.tsx';
 import { InternalChatModule } from './components/chat/InternalChatModule.tsx';
+import { SofraMenuModule } from './components/sofra/SofraMenuModule.tsx';
+import { FloorOperationsModule } from './components/sofra/FloorOperationsModule.tsx';
 import { GlobalSearchModal } from './components/search/GlobalSearchModal.tsx';
 import { TygosAssistantModal } from './components/ai/TygosAssistantModal.tsx';
 import { CostSimulationWorkspace } from './components/costcontrol/CostSimulationWorkspace.tsx';
 import { PrivilegedAccessModal } from './components/security/PrivilegedAccessModal.tsx';
 import { AuditReportModal } from './components/security/AuditReportModal.tsx';
 import { HelpCenterModal } from './components/help/HelpCenterModal.tsx';
+import { LandingHubView } from './components/landing/LandingHubView.tsx';
+import { TygosPackageId } from './domain/types.ts';
 
 const AppContent: React.FC = () => {
-  const { currentUser, activeView, setActiveView } = useAuth();
+  const { currentUser, activeView, setActiveView, setStarterPackages } = useAuth();
   const [isRegistering, setIsRegistering] = useState(false);
 
-  // If user is not logged in or explicitly in login/register view
-  if (!currentUser || activeView === 'login') {
-    if (isRegistering) {
-      return <RegisterWizard onCancel={() => setIsRegistering(false)} />;
-    }
-    return <LoginView onOpenRegister={() => setIsRegistering(true)} />;
-  }
+  const handleStartRegisterFromLanding = (packages: TygosPackageId[]) => {
+    setStarterPackages(packages);
+    setIsRegistering(true);
+    setActiveView('login');
+  };
 
-  // Render view inside AppLayout
   const renderActiveView = () => {
     switch (activeView) {
       case 'super_admin':
         return <SuperAdminDashboard />;
       case 'pos':
         return <PosModule />;
+      case 'sofra_menu':
+        return <SofraMenuModule />;
+      case 'floor_ops':
+        return <FloorOperationsModule />;
       case 'menu':
         return <MenuRecipeModule />;
       case 'cost_control':
@@ -75,15 +80,33 @@ const AppContent: React.FC = () => {
   };
 
   return (
-    <AppLayout>
-      <GlobalSearchModal />
+    <>
+      {activeView === 'landing' ? (
+        <LandingHubView
+          onStartRegister={handleStartRegisterFromLanding}
+          onOpenLogin={() => {
+            setIsRegistering(false);
+            setActiveView('login');
+          }}
+        />
+      ) : !currentUser || activeView === 'login' ? (
+        isRegistering ? (
+          <RegisterWizard onCancel={() => setIsRegistering(false)} />
+        ) : (
+          <LoginView onOpenRegister={() => setIsRegistering(true)} />
+        )
+      ) : (
+        <AppLayout>
+          <GlobalSearchModal />
+          <CostSimulationWorkspace />
+          <PrivilegedAccessModal />
+          <AuditReportModal />
+          <HelpCenterModal />
+          {renderActiveView()}
+        </AppLayout>
+      )}
       <TygosAssistantModal />
-      <CostSimulationWorkspace />
-      <PrivilegedAccessModal />
-      <AuditReportModal />
-      <HelpCenterModal />
-      {renderActiveView()}
-    </AppLayout>
+    </>
   );
 };
 

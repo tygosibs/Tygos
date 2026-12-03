@@ -11,7 +11,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'brand.name': 'Tygos',
     'brand.tagline': 'منظومة إدارة الضيافة الشاملة والذكاء التشغيلي',
     'brand.hospitality': 'إدارة الضيافة',
-    'brand.enterprise': 'منظومة سحابية متقدمة',
+    'brand.enterprise': 'منظومة الضيافة المتكاملة',
 
     // Common UI
     'common.search': 'البحث الشامل في المنظومة (⌘K)...',
@@ -43,7 +43,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'common.time': 'الوقت',
     'common.active': 'نشط',
     'common.inactive': 'غير نشط',
-    'common.phase2Badge': 'المرحلة 2 · التدويل ونظام السمات المتقدم',
+    'common.phase2Badge': 'إصدار الضيافة المتكامل · دعم 5 لغات',
     'common.offlineBanner': 'وضع العمل دون اتصال نشط · يتم حفظ العمليات محلياً',
 
     // Navigation
@@ -107,11 +107,11 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'registration.timeZone': 'المنطقة الزمنية',
     'registration.notes': 'ملاحظات إضافية',
     'registration.optional': 'اختياري',
-    'registration.terms': 'أوافق على الشروط والأحكام الخاصة بمنظومة تايجوس السحابية',
+    'registration.terms': 'أوافق على الشروط والأحكام الخاصة بمنظومة تايجوس لإدارة الضيافة',
     'registration.privacy': 'أقر بالاطلاع والموافقة على سياسة الخصوصية وحماية البيانات',
     'registration.complete': 'إتمام التسجيل وإنشاء المنشأة',
     'registration.successTitle': 'تم تسجيل المنشأة بنجاح!',
-    'registration.successSubtitle': 'تم إنشاء قسم المنشأة وتخصيص مساحة العمل السحابية المعزولة بنجاح.',
+    'registration.successSubtitle': 'تم تجهيز مساحة العمل الخاصة بمنشأتك بنجاح مع كامل صلاحيات التشغيل.',
     'registration.codeGenerated': 'رمز المنشأة الرسمي التلقائي',
     'registration.continueToDashboard': 'المتابعة إلى لوحة التحكم والإعدادات',
 
@@ -140,7 +140,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     // Super Admin
     'admin.controlCenter': 'مركز التحكم العام لمنظومة Tygos',
     'admin.ecosystemMaster': 'التحكم الشامل في المنظومة',
-    'admin.subtitle': 'إدارة كافة المنشآت المستضافة، عزل المستأجرين، والأمان السحابي.',
+    'admin.subtitle': 'إدارة كافة المنشآت المسجلة، باقات التشغيل، ومتابعة الأداء والأمان.',
     'admin.totalEst': 'إجمالي المنشآت',
     'admin.activeEst': 'المنشآت النشطة',
     'admin.trialSuspended': 'تجريبية / معلقة',
@@ -181,7 +181,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'dashboard.customerRating': 'مؤشر رضا الضيوف',
     'dashboard.traceabilityTitle': 'البنية المعمارية التتبعية: البيع ← الوصفة ← استهلاك المخزون ← التكلفة ← اليومية العامة',
     'dashboard.stepSale': '١. عملية البيع (POS)',
-    'dashboard.stepRecipe': '٢. تفكيك الوصفة (BOM)',
+    'dashboard.stepRecipe': '٢. مكونات الوصفة',
     'dashboard.stepInventory': '٣. خصم المخزون',
     'dashboard.stepCost': '٤. تكلفة البضاعة المباعة',
     'dashboard.stepAccounting': '٥. القيد المحاسبي المزدوج',
@@ -195,7 +195,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'dashboard.pendingApprovals': 'موافقات إدارية معلقة',
 
     // POS
-    'pos.title': 'نقطة البيع السحابية (POS)',
+    'pos.title': 'نقطة البيع والكاشير (POS)',
     'pos.dineIn': 'صالة (محلي)',
     'pos.takeAway': 'سفري (تيك أواي)',
     'pos.delivery': 'توصيل خارجي',
@@ -219,7 +219,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'pos.fastSearch': 'بحث سريع في القائمة...',
 
     // Menu & Recipes
-    'menu.title': 'هندسة القائمة والوصفات المعيارية (BOM)',
+    'menu.title': 'هندسة القائمة والوصفات المعيارية',
     'menu.subtitle': 'أقسام الإنتاج، تكلفة المكونات لكل حصة، وحساب هامش الربح الدقيق.',
     'menu.newRecipe': 'إضافة وصفة جديدة',
     'menu.allStations': 'جميع الأقسام',
@@ -233,7 +233,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'menu.portionCost': 'تكلفة الحصة',
     'menu.costShare': 'نسبة التكلفة',
     'menu.modifiers': 'الإضافات والتعديلات المعتمدة',
-    'menu.chefNotes': 'تعليمات التحضير المعيارية (SOP)',
+    'menu.chefNotes': 'تعليمات التحضير المعيارية',
 
     // Cost Control
     'cost.title': 'مراقبة التكاليف والانحراف التشغيلي',
@@ -400,7 +400,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'brand.name': 'Tygos',
     'brand.tagline': 'Hospitality ERP & Intelligence Platform',
     'brand.hospitality': 'Hospitality ERP',
-    'brand.enterprise': 'Enterprise Cloud System',
+    'brand.enterprise': 'Complete Hospitality System',
 
     // Common UI
     'common.search': 'Search across system (⌘K)...',
@@ -432,14 +432,14 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'common.time': 'Time',
     'common.active': 'Active',
     'common.inactive': 'Inactive',
-    'common.phase2Badge': 'Phase 2 · Internationalization & Theme Foundation',
-    'common.offlineBanner': 'Offline Terminal Mode Active · Records cached in-memory',
+    'common.phase2Badge': 'Tygos Hospitality · Multi-Language Edition',
+    'common.offlineBanner': 'Offline Terminal Mode Active · Orders saved locally',
 
     // Navigation
     'navigation.dashboard': 'Dashboard',
     'navigation.pos': 'Point of Sale (POS)',
     'navigation.tables': 'Table Floor Plan',
-    'navigation.menu': 'Menu & Recipes (BOM)',
+    'navigation.menu': 'Menu & Recipes',
     'navigation.costControl': 'Cost Control & Variance',
     'navigation.inventory': 'Inventory Warehouses',
     'navigation.purchasing': 'Purchasing & Suppliers',
@@ -468,9 +468,9 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'auth.forgotPassword': 'Forgot Password?',
     'auth.enterWorkspace': 'Log In to Workspace',
     'auth.tlsSecured': 'TLS Encrypted & Secured',
-    'auth.quickRoles': 'Interactive Phase 2 Role Simulator',
+    'auth.quickRoles': 'Quick Role Preview',
     'auth.newEstablishmentPrompt': 'New hospitality establishment?',
-    'auth.activePartition': 'Active partition',
+    'auth.activePartition': 'Active establishment',
 
     // Registration Wizard
     'registration.title': 'Register Hospitality Establishment',
@@ -496,11 +496,11 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'registration.timeZone': 'Time Zone',
     'registration.notes': 'Additional Notes',
     'registration.optional': 'Optional',
-    'registration.terms': 'I agree to the Tygos SaaS Terms of Service and Multi-tenant Agreement',
-    'registration.privacy': 'I acknowledge the Data Privacy Policy and In-Memory Isolation Policy',
-    'registration.complete': 'Complete Registration & Provision Partition',
+    'registration.terms': 'I agree to the Tygos Terms of Service and Hospitality Policy',
+    'registration.privacy': 'I acknowledge the Data Privacy & Protection Policy',
+    'registration.complete': 'Complete Registration & Open Workspace',
     'registration.successTitle': 'Establishment Registered Successfully',
-    'registration.successSubtitle': 'Your multi-tenant hospitality partition has been provisioned. Save your code below.',
+    'registration.successSubtitle': 'Your unified hospitality workspace has been created. Save your establishment code below.',
     'registration.codeGenerated': 'Official Establishment Code',
     'registration.continueToDashboard': 'Continue to Setup & Dashboard',
 
@@ -529,7 +529,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     // Super Admin
     'admin.controlCenter': 'Super Admin Control Center',
     'admin.ecosystemMaster': 'Tygos Ecosystem Master',
-    'admin.subtitle': 'Global management of multi-tenant hospitality partitions, security isolation, and system health.',
+    'admin.subtitle': 'Central management of registered hospitality establishments, active packages, and security health.',
     'admin.totalEst': 'Total Establishments',
     'admin.activeEst': 'Active Establishments',
     'admin.trialSuspended': 'Trial / Suspended',
@@ -570,7 +570,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'dashboard.customerRating': 'Customer Rating',
     'dashboard.traceabilityTitle': 'Traceable Architecture: Sale → Recipe → Inventory → Cost → General Ledger',
     'dashboard.stepSale': '1. Sale (POS)',
-    'dashboard.stepRecipe': '2. Recipe BOM',
+    'dashboard.stepRecipe': '2. Recipe Breakdown',
     'dashboard.stepInventory': '3. Inventory Depletion',
     'dashboard.stepCost': '4. Cost of Goods (COGS)',
     'dashboard.stepAccounting': '5. Journal Entry',
@@ -609,14 +609,14 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
 
     // Menu & Recipes
     'menu.title': 'Menu Engineering & Recipe Management',
-    'menu.subtitle': 'Production departments, Bill of Materials (BOM), unit costs, and real-time margin analytics.',
+    'menu.subtitle': 'Production departments, recipe ingredients, unit costs, and real-time margin analytics.',
     'menu.newRecipe': 'Create New Recipe',
     'menu.allStations': 'All Stations',
     'menu.sellingPrice': 'Selling Price',
     'menu.totalRecipeCost': 'Total Recipe Cost',
     'menu.foodCost': 'Food Cost %',
     'menu.grossMargin': 'Gross Margin',
-    'menu.bomTitle': 'Ingredients Bill of Materials (Per 1 Portion)',
+    'menu.bomTitle': 'Recipe Ingredients (Per 1 Portion)',
     'menu.ingredient': 'Ingredient',
     'menu.qty': 'Qty',
     'menu.portionCost': 'Portion Cost',
@@ -632,7 +632,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'cost.laborCostLabel': 'Labor Cost % (Direct & Indirect)',
     'cost.primeCostLabel': 'Prime Cost % (Cost of Sales + Labor)',
     'cost.theoreticalVsActual': 'Theoretical vs Actual Ingredient Consumption',
-    'cost.theoretical': 'Theoretical (BOM)',
+    'cost.theoretical': 'Theoretical (Recipes)',
     'cost.actual': 'Actual Depletion',
     'cost.varianceQty': 'Variance Qty',
     'cost.varianceValue': 'Variance Value',
@@ -771,7 +771,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'sync.pendingChanges': 'Pending Changes',
     'sync.syncError': 'Sync Error',
     'sync.forceSync': 'Force Sync Now',
-    'sync.engineTitle': 'Tygos Sync Engine (Phase 2)',
+    'sync.engineTitle': 'Tygos Sync & Offline Continuity',
     'sync.simulateOffline': 'Simulate Offline',
     'sync.goOnline': 'Go Online',
     'sync.pendingQueue': 'Pending Local Queue',
@@ -788,7 +788,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'brand.name': 'Tygos',
     'brand.tagline': 'Système ERP & Intelligence Hôtellerie',
     'brand.hospitality': 'Gestion Hôtelière',
-    'brand.enterprise': 'Système Cloud Entreprise',
+    'brand.enterprise': 'Système Hôtelier Complet',
     'common.search': 'Recherche globale (⌘K)...',
     'common.filter': 'Filtrer',
     'common.all': 'Tout',
@@ -836,7 +836,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'brand.name': 'Tygos',
     'brand.tagline': 'Horeca ERP & Intelligence Platform',
     'brand.hospitality': 'Horeca Beheer',
-    'brand.enterprise': 'Enterprise Cloud Systeem',
+    'brand.enterprise': 'Compleet Horecasysteem',
     'common.search': 'Zoeken in alles (⌘K)...',
     'common.filter': 'Filteren',
     'common.all': 'Alles',
@@ -884,7 +884,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     'brand.name': 'Tygos',
     'brand.tagline': 'Konaklama & Restoran ERP ve Yönetim Zekası',
     'brand.hospitality': 'Ağırlama Yönetimi',
-    'brand.enterprise': 'Kurumsal Bulut Sistemi',
+    'brand.enterprise': 'Kapsamlı Konaklama Sistemi',
     'common.search': 'Sistemde ara (⌘K)...',
     'common.filter': 'Filtrele',
     'common.all': 'Tümü',

@@ -15,31 +15,56 @@ interface ThemeSwitcherProps {
 
 export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
   className = '',
-  showLabel = false,
+  showLabel = true,
 }) => {
-  const { theme, toggleTheme } = useTheme();
-  const { t } = useI18n();
-
+  const { theme, setTheme } = useTheme();
+  const { language } = useI18n();
+  const isAr = language === 'ar';
   const isDark = theme === 'dark';
 
   return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      aria-label={t('theme.switchTitle', 'Switch Theme')}
-      title={isDark ? t('theme.lightMode', 'Light Mode') : t('theme.darkMode', 'Dark Mode')}
-      className={`flex items-center gap-2 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer ${className}`}
+    <div
+      role="group"
+      aria-label={isAr ? 'تبديل الوضع النهاري والليلي' : 'Day and Night Mode Switcher'}
+      className={`inline-flex items-center p-0.5 sm:p-1 rounded-xl border border-[#E4D8C5] dark:border-[#203B70] bg-[#F6EFE3] dark:bg-[#071A3D] shrink-0 ${className}`}
     >
-      {isDark ? (
-        <Sun className="w-4 h-4 text-amber-400 shrink-0" />
-      ) : (
-        <Moon className="w-4 h-4 text-cyan-600 shrink-0" />
-      )}
-      {showLabel && (
-        <span className="text-xs font-semibold">
-          {isDark ? t('theme.lightMode', 'Light Mode') : t('theme.darkMode', 'Dark Mode')}
-        </span>
-      )}
-    </button>
+      <button
+        type="button"
+        onClick={() => setTheme('light')}
+        title={isAr ? 'الوضع النهاري' : 'Day Mode'}
+        aria-pressed={!isDark}
+        className={`flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+          !isDark
+            ? 'bg-[#0A2A6B] text-[#FFFDF8] shadow-xs'
+            : 'text-[#8A9AB8] hover:text-[#F6EFE3]'
+        }`}
+      >
+        <Sun className={`w-3.5 h-3.5 shrink-0 ${!isDark ? 'text-[#FF7A00]' : ''}`} />
+        {showLabel && (
+          <span className="hidden sm:inline whitespace-nowrap">
+            {isAr ? 'نهاري' : 'Day'}
+          </span>
+        )}
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setTheme('dark')}
+        title={isAr ? 'الوضع الليلي' : 'Night Mode'}
+        aria-pressed={isDark}
+        className={`flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+          isDark
+            ? 'bg-[#F6EFE3] text-[#0A2A6B] shadow-xs'
+            : 'text-[#6B665E] hover:text-[#0A2A6B]'
+        }`}
+      >
+        <Moon className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-[#FF7A00]' : ''}`} />
+        {showLabel && (
+          <span className="hidden sm:inline whitespace-nowrap">
+            {isAr ? 'ليلي' : 'Night'}
+          </span>
+        )}
+      </button>
+    </div>
   );
 };

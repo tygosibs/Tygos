@@ -4,16 +4,56 @@
 
 @layer base {
   :root {
-    --brand-navy: #070b14;
-    --brand-cyan: #00e5ff;
-    --brand-blue: #0070f3;
-    --brand-emerald: #10b981;
-    --brand-amber: #f59e0b;
+    --tygos-bg: #F6EFE3;
+    --tygos-card: #FFFDF8;
+    --tygos-card-subtle: #EFE6D8;
+    --tygos-border: #E4D8C5;
+    --tygos-heading: #0A2A6B;
+    --tygos-text: #2E2A26;
+    --tygos-text-secondary: #6B665E;
+    --tygos-btn-bg: #0A2A6B;
+    --tygos-btn-text: #FFFDF8;
+    --tygos-cta: #FF7A00;
+    --tygos-ai-dot: #00BFFF;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .dark {
+    --tygos-bg: #071A3D;
+    --tygos-card: #12264E;
+    --tygos-card-subtle: #0D1F44;
+    --tygos-border: #203B70;
+    --tygos-heading: #F6EFE3;
+    --tygos-text: #C9D2E8;
+    --tygos-text-secondary: #8A9AB8;
+    --tygos-btn-bg: #F6EFE3;
+    --tygos-btn-text: #0A2A6B;
+    --tygos-cta: #FF7A00;
+    --tygos-ai-dot: #00BFFF;
   }
 
   [dir="rtl"] {
     font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  /* Strict anti-swipe, zero-horizontal-overflow viewport lock across mobile, tablet & desktop */
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    background-color: var(--tygos-bg);
+    color: var(--tygos-text);
+    transition: background-color 180ms ease, color 180ms ease;
+    box-sizing: border-box;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
 
   .font-mono, [data-tabular] {
@@ -22,7 +62,66 @@
   }
 }
 
-/* Custom scrollbars for high-density ERP views */
+/* Reusable semantic brand surface & action utilities */
+.tygos-card {
+  background-color: var(--tygos-card);
+  border: 1px solid var(--tygos-border);
+  color: var(--tygos-text);
+}
+
+.tygos-card-subtle {
+  background-color: var(--tygos-card-subtle);
+  border: 1px solid var(--tygos-border);
+}
+
+.tygos-heading {
+  color: var(--tygos-heading);
+}
+
+.tygos-btn-primary {
+  background-color: var(--tygos-btn-bg);
+  color: var(--tygos-btn-text);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
+}
+
+.tygos-btn-primary:hover {
+  opacity: 0.92;
+}
+
+.tygos-btn-cta {
+  background-color: #FF7A00;
+  color: #FFFDF8;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.tygos-btn-cta:hover {
+  background-color: #E66D00;
+}
+
+.tygos-ai-dot {
+  background-color: #00BFFF;
+  box-shadow: 0 0 8px rgba(0, 191, 255, 0.65);
+}
+
+/* Crisp silhouette outline directly on transparent mascot PNG (Day: Navy #0A2A6B, Night: Sandy Beige #F6EFE3) */
+.tygos-mascot-contour {
+  filter: drop-shadow(1.5px 0 0 #0A2A6B)
+    drop-shadow(-1.5px 0 0 #0A2A6B)
+    drop-shadow(0 1.5px 0 #0A2A6B)
+    drop-shadow(0 -1.5px 0 #0A2A6B)
+    drop-shadow(0 10px 18px rgba(10, 42, 107, 0.25));
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.dark .tygos-mascot-contour {
+  filter: drop-shadow(1.8px 0 0 #F6EFE3)
+    drop-shadow(-1.8px 0 0 #F6EFE3)
+    drop-shadow(0 1.8px 0 #F6EFE3)
+    drop-shadow(0 -1.8px 0 #F6EFE3)
+    drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+}
+
+/* Custom scrollbars matched to Day Beige & Night Navy */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -32,20 +131,20 @@
   background: transparent;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 3px;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-}
-
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #D8CBB7;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #B9A991;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #203B70;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #2E5299;
 }

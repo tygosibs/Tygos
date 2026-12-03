@@ -16,10 +16,10 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Dark mode is default as per Tygos brand guidelines
+  // Day mode (#F6EFE3 Creamy Beige base) is the primary visual identity, with full Night mode (#071A3D) switch
   const [theme, setThemeState] = useState<Theme>(() => {
-    const saved = localStorage.getItem('tygos_theme');
-    return saved === 'light' ? 'light' : 'dark';
+    const saved = localStorage.getItem('tygos_theme_v2');
+    return saved === 'dark' ? 'dark' : 'light';
   });
 
   useEffect(() => {
@@ -27,11 +27,17 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (theme === 'dark') {
       root.classList.add('dark');
       root.classList.remove('light');
+      root.style.colorScheme = 'dark';
     } else {
       root.classList.remove('dark');
       root.classList.add('light');
+      root.style.colorScheme = 'light';
     }
-    localStorage.setItem('tygos_theme', theme);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', theme === 'dark' ? '#071A3D' : '#F6EFE3');
+    }
+    localStorage.setItem('tygos_theme_v2', theme);
   }, [theme]);
 
   const toggleTheme = () => {

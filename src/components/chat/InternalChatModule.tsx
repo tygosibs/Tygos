@@ -7,13 +7,8 @@ import React, { useState } from 'react';
 import {
   MessageSquare,
   Send,
-  Paperclip,
-  Smile,
   Hash,
   Users,
-  Bell,
-  CheckCheck,
-  Search,
 } from 'lucide-react';
 import { MOCK_CHAT_CHANNELS, MOCK_CHAT_MESSAGES } from '../../data/mockData.ts';
 import { ChatChannel, ChatMessage } from '../../types/index.ts';
@@ -23,7 +18,7 @@ import { useI18n } from '../../i18n/I18nContext.tsx';
 export const InternalChatModule: React.FC = () => {
   const { currentUser } = useAuth();
   const { t, dir } = useI18n();
-  const [channels, setChannels] = useState<ChatChannel[]>(MOCK_CHAT_CHANNELS);
+  const [channels] = useState<ChatChannel[]>(MOCK_CHAT_CHANNELS);
   const [selectedChannelId, setSelectedChannelId] = useState<string>('ch-kitchen');
   const [messages, setMessages] = useState<Record<string, ChatMessage[]>>(MOCK_CHAT_MESSAGES);
   const [inputText, setInputText] = useState('');
@@ -77,54 +72,58 @@ export const InternalChatModule: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          {t('chat.title', 'Internal Hospitality Communications')}
+      <div className="bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-2xl p-5 shadow-xs">
+        <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#0A2A6B] dark:text-[#F6EFE3]">
+          {t('chat.title', 'Internal Team Communications')}
         </h1>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          {t('chat.subtitle', 'Departmental dispatch channels, hot-line order calls, shift handovers, and executive announcements.')}
+        <p className="text-xs text-[#6B665E] dark:text-[#8A9AB8] mt-1">
+          {t('chat.subtitle', 'Department channels, kitchen calls, shift handovers, and announcements.')}
         </p>
       </div>
 
       {/* Main Chat Interface */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden grid grid-cols-1 md:grid-cols-12 h-[600px]">
+      <div className="bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-2xl shadow-xs overflow-hidden grid grid-cols-1 md:grid-cols-12 h-[600px]">
         {/* Sidebar: Channels List */}
-        <div className="md:col-span-4 border-e border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+        <div className="md:col-span-4 border-e border-[#E4D8C5] dark:border-[#203B70] flex flex-col justify-between bg-[#F6EFE3]/60 dark:bg-[#071A3D]/60">
           <div>
-            <div className="p-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <div className="p-3.5 border-b border-[#E4D8C5] dark:border-[#203B70] flex items-center justify-between">
+              <span className="text-xs font-bold text-[#0A2A6B] dark:text-[#F6EFE3]">
                 {t('chat.staffChannels', 'Staff Channels')}
               </span>
-              <span className="text-[10px] text-cyan-500 font-mono">
-                {t('chat.realtime', 'Real-time')}
+              <span className="text-[11px] font-bold text-[#FF7A00]">
+                {t('chat.realtime', 'Live')}
               </span>
             </div>
 
-            <div className="p-2 space-y-1">
+            <div className="p-2.5 space-y-1.5">
               {channels.map((ch) => {
                 const isSelected = selectedChannelId === ch.id;
                 return (
                   <div
                     key={ch.id}
                     onClick={() => setSelectedChannelId(ch.id)}
-                    className={`p-2.5 rounded-xl cursor-pointer transition-colors ${
+                    className={`p-3 rounded-xl cursor-pointer transition-colors ${
                       isSelected
-                        ? 'bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-500/40 text-slate-900 dark:text-white'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 text-slate-600 dark:text-slate-300'
+                        ? 'bg-[#0A2A6B] text-[#FFFDF8] dark:bg-[#F6EFE3] dark:text-[#0A2A6B]'
+                        : 'hover:bg-[#FFFDF8] dark:hover:bg-[#12264E] text-[#2E2A26] dark:text-[#C9D2E8]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <Hash className="w-4 h-4 text-cyan-400 shrink-0" />
+                        <Hash className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[#FF7A00]' : 'text-[#0A2A6B] dark:text-[#F6EFE3]'}`} />
                         <span className="text-xs font-bold">{ch.name}</span>
                       </div>
                       {ch.unreadCount > 0 && (
-                        <span className="w-5 h-5 rounded-full bg-cyan-500 text-slate-950 text-[10px] font-bold flex items-center justify-center font-mono" dir="ltr">
+                        <span className="w-5 h-5 rounded-full bg-[#FF7A00] text-[#FFFDF8] text-[10px] font-bold flex items-center justify-center" dir="ltr">
                           {ch.unreadCount}
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-1 truncate ps-6">
+                    <p
+                      className={`text-[11px] mt-1 truncate ps-6 ${
+                        isSelected ? 'opacity-85' : 'text-[#6B665E] dark:text-[#8A9AB8]'
+                      }`}
+                    >
                       {ch.lastMessageSnippet}
                     </p>
                   </div>
@@ -133,41 +132,41 @@ export const InternalChatModule: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
+          <div className="p-3 bg-[#F6EFE3] dark:bg-[#071A3D] border-t border-[#E4D8C5] dark:border-[#203B70] text-[11px] text-[#6B665E] dark:text-[#8A9AB8] flex items-center justify-between">
             <span>
-              {t('chat.signedInAs', 'Signed in as:')} <strong>{currentUser?.fullName}</strong>
+              {t('chat.signedInAs', 'User:')} <strong className="text-[#0A2A6B] dark:text-[#F6EFE3]">{currentUser?.fullName}</strong>
             </span>
-            <span className="text-emerald-400 font-mono">{t('chat.online', 'Online')}</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('chat.online', 'Online')}</span>
           </div>
         </div>
 
         {/* Main Chat View */}
-        <div className="md:col-span-8 flex flex-col justify-between h-full bg-slate-50/50 dark:bg-slate-950/30">
+        <div className="md:col-span-8 flex flex-col justify-between h-full bg-[#FFFDF8] dark:bg-[#12264E]">
           {/* Channel Header */}
-          <div className="p-3.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+          <div className="p-3.5 border-b border-[#E4D8C5] dark:border-[#203B70] bg-[#F6EFE3] dark:bg-[#071A3D] flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Hash className="w-5 h-5 text-cyan-400" />
+              <Hash className="w-5 h-5 text-[#FF7A00]" />
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-bold text-[#0A2A6B] dark:text-[#F6EFE3]">
                   {activeChannel.name}
                 </h3>
-                <p className="text-[11px] text-slate-500">{activeChannel.description}</p>
+                <p className="text-[11px] text-[#6B665E] dark:text-[#8A9AB8]">{activeChannel.description}</p>
               </div>
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-400">
+            <div className="flex items-center gap-1.5 text-xs text-[#6B665E] dark:text-[#8A9AB8]">
               <Users className="w-3.5 h-3.5" />
-              <span>{t('chat.allStaffNotice', 'All Kitchen & Service Staff')}</span>
+              <span>{t('chat.allStaffNotice', 'Team Channel')}</span>
             </div>
           </div>
 
           {/* Message Stream */}
           <div className="p-4 space-y-3 overflow-y-auto flex-1">
             {currentMessages.length === 0 ? (
-              <div className="py-20 text-center text-xs text-slate-400">
-                <MessageSquare className="w-8 h-8 text-slate-600 mx-auto mb-2 opacity-50" />
+              <div className="py-20 text-center text-xs text-[#6B665E] dark:text-[#8A9AB8]">
+                <MessageSquare className="w-8 h-8 mx-auto mb-2 opacity-50" />
                 <p>{t('chat.noMessages', 'No messages yet in this channel.')}</p>
-                <p className="text-[11px] text-slate-500">
-                  {t('chat.noMessagesDesc', 'Send a briefing or table status update below.')}
+                <p className="text-[11px]">
+                  {t('chat.noMessagesDesc', 'Send a message to your team below.')}
                 </p>
               </div>
             ) : (
@@ -179,13 +178,13 @@ export const InternalChatModule: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-baseline gap-2 mb-1 text-[11px]">
-                    <span className="font-bold text-slate-700 dark:text-slate-300">
+                    <span className="font-bold text-[#0A2A6B] dark:text-[#F6EFE3]">
                       {msg.senderName}
                     </span>
-                    <span className="text-[10px] text-cyan-500 uppercase font-mono">
+                    <span className="text-[10px] text-[#FF7A00] font-semibold">
                       {msg.senderRole}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-mono" dir="ltr">
+                    <span className="text-[10px] text-[#6B665E] dark:text-[#8A9AB8]" dir="ltr">
                       {msg.timestamp}
                     </span>
                   </div>
@@ -193,19 +192,18 @@ export const InternalChatModule: React.FC = () => {
                   <div
                     className={`p-3 rounded-2xl max-w-md text-xs relative group ${
                       msg.isCurrentUser
-                        ? 'bg-cyan-600 text-white rounded-br-xs'
-                        : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80 rounded-bl-xs shadow-xs'
+                        ? 'bg-[#0A2A6B] text-[#FFFDF8] dark:bg-[#F6EFE3] dark:text-[#0A2A6B]'
+                        : 'bg-[#F6EFE3] dark:bg-[#071A3D] text-[#2E2A26] dark:text-[#C9D2E8] border border-[#E4D8C5] dark:border-[#203B70]'
                     }`}
                   >
                     <p className="leading-relaxed">{msg.content}</p>
 
-                    {/* Reactions */}
                     {msg.reactions && msg.reactions.length > 0 && (
                       <div className="flex items-center gap-1 mt-1.5">
                         {msg.reactions.map((r, i) => (
                           <span
                             key={i}
-                            className="text-[10px] px-1.5 py-0.5 rounded-full bg-black/20 text-white flex items-center gap-1 font-mono"
+                            className="text-[10px] px-1.5 py-0.5 rounded-full bg-black/15 dark:bg-white/10 flex items-center gap-1"
                             dir="ltr"
                           >
                             <span>{r.emoji}</span>
@@ -215,8 +213,7 @@ export const InternalChatModule: React.FC = () => {
                       </div>
                     )}
 
-                    {/* Quick Reaction Bar on Hover */}
-                    <div className="absolute top-1 end-2 hidden group-hover:flex items-center gap-1 bg-slate-900/90 text-white px-2 py-0.5 rounded-full text-xs shadow-md">
+                    <div className="absolute top-1 end-2 hidden group-hover:flex items-center gap-1 bg-[#0A2A6B] text-[#FFFDF8] px-2 py-0.5 rounded-full text-xs shadow-md">
                       <button
                         onClick={() => handleAddReaction(msg.id, '👍')}
                         className="hover:scale-125 transition-transform cursor-pointer"
@@ -245,22 +242,22 @@ export const InternalChatModule: React.FC = () => {
           {/* Input Box */}
           <form
             onSubmit={handleSendMessage}
-            className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2"
+            className="p-3 bg-[#F6EFE3] dark:bg-[#071A3D] border-t border-[#E4D8C5] dark:border-[#203B70] flex items-center gap-2"
           >
             <input
               type="text"
               placeholder={`${t('chat.sendPlaceholder', 'Type a message...')} (${activeChannel.name})`}
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              className="flex-1 px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-cyan-500"
+              className="flex-1 px-3.5 py-2.5 bg-[#FFFDF8] dark:bg-[#12264E] border border-[#E4D8C5] dark:border-[#203B70] rounded-xl text-xs text-[#2E2A26] dark:text-[#F6EFE3] focus:outline-none focus:border-[#0A2A6B]"
             />
             <button
               type="submit"
               disabled={!inputText.trim()}
               className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
                 inputText.trim()
-                  ? 'bg-cyan-600 text-white hover:bg-cyan-500'
-                  : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+                  ? 'bg-[#FF7A00] text-[#FFFDF8] hover:bg-[#E66E00]'
+                  : 'bg-[#E4D8C5] dark:bg-[#203B70] text-[#6B665E] dark:text-[#8A9AB8] cursor-not-allowed'
               }`}
             >
               <Send className={`w-4 h-4 ${dir === 'rtl' ? 'rotate-180' : ''}`} />

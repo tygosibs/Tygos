@@ -3,9 +3,117 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AiAssistantMessage, AiKnowledgeItem, DiagnosticQueryId, HelpArticle } from '../domain/types.ts';
+import {
+  AiAssistantMessage,
+  AiKnowledgeItem,
+  AssistantLiveContext,
+  DiagnosticQueryId,
+  HelpArticle,
+} from '../domain/types.ts';
 import { UserRole } from '../types/index.ts';
 import { getSection12Diagnostic } from './profitabilityEngine.ts';
+
+export const VIEW_DIRECTORY_META: Record<
+  string,
+  { titleAr: string; titleEn: string; descAr: string; descEn: string }
+> = {
+  landing: {
+    titleAr: 'صفحات الهبوط والباقات السبع',
+    titleEn: 'Landing Hub & 7 Packages',
+    descAr: 'الصفحة التعريفية الرئيسية وصفحات الباقات السبع المنفصلة (سفرة QR، POS والصالة، تكاليفي، حساباتي، HR & CRM، ERP الشامل، أونرز) مع التسجيل الموحد.',
+    descEn: 'Main landing hub and 7 dedicated package pages (Sofra QR, POS & Floor KDS, Takalifi, Hisabati, HR & CRM, Complete ERP, Owners BI) with single-account signup.',
+  },
+  dashboard: {
+    titleAr: 'الرئيسية والاختصارات',
+    titleEn: 'Home & Overview',
+    descAr: 'ملخص المبيعات اليومية، حالة الطاولات، التوصيات الذكية، ومؤشرات التكاليف والأرباح.',
+    descEn: 'Daily sales metrics, floor status, smart recommendations, and profit & cost overview.',
+  },
+  pos: {
+    titleAr: 'الكاشير والطلبات',
+    titleEn: 'POS & Orders',
+    descAr: 'شاشة البيع السريع، إدارة الطاولات، الطلبات المحلية والسفري والتوصيل، وتحصيل الفواتير.',
+    descEn: 'Point of sale billing, floor tables, dine-in/takeaway/delivery orders, and checkout.',
+  },
+  sofra_menu: {
+    titleAr: 'منيو سفرة QR والـ 75 ثيم',
+    titleEn: 'Sofra QR & 75+ Themes',
+    descAr: 'قائمة الطعام التفاعلية بالباركود للضيوف (صالة وتيك أواي وديلفري) مع مكتبة 75 تصميماً وربط مباشر بـ سنفور الشطور والمطبخ.',
+    descEn: 'Interactive QR guest menu supporting dine-in/takeaway/delivery with 75+ themes and live KDS & Sanfor integration.',
+  },
+  floor_ops: {
+    titleAr: 'الصالة والكابتن والمطبخ KDS',
+    titleEn: 'Floor, Captain & KDS',
+    descAr: 'إدارة الطاولات ورموز QR، شاشة الكابتن لنداءات الضيوف، شاشة الاستقبال والهوست، ومحطات تحضير المطبخ والبار.',
+    descEn: 'Unified table QR generator, Captain floor calls, Host reception seating, and multi-station Kitchen KDS.',
+  },
+  menu: {
+    titleAr: 'المنيو ومكونات الأطباق',
+    titleEn: 'Menu & Recipes',
+    descAr: 'تفصيل مكونات كل طبق، حساب التكلفة الفعلية للوجبة، هامش الربح، وتعليمات التحضير.',
+    descEn: 'Dish ingredients, exact portion cost breakdown, gross margin, and chef prep guides.',
+  },
+  cost_control: {
+    titleAr: 'التكاليف والهالك',
+    titleEn: 'Costs & Waste',
+    descAr: 'مقارنة الاستهلاك النظري بالفعلي، تحليل فروقات المخزن، وحاسبة اختبار الأسعار والأرباح.',
+    descEn: 'Theoretical vs actual usage variance, waste auditing, and price & margin calculator.',
+  },
+  inventory: {
+    titleAr: 'المخازن والجرد',
+    titleEn: 'Inventory & Warehouses',
+    descAr: 'أرصدة المستودعات، الجرد الفعلي، حدود إعادة الطلب، والتحويلات بين المخازن.',
+    descEn: 'Warehouse balances, stock counts, reorder levels, and inter-store transfers.',
+  },
+  purchasing: {
+    titleAr: 'المشتريات والموردين',
+    titleEn: 'Purchasing & Vendors',
+    descAr: 'أوامر الشراء، استلام البضائع، مقارنة أسعار الموردين، وأرصدة الدائنين.',
+    descEn: 'Purchase orders, deliveries, vendor pricing comparison, and supplier payables.',
+  },
+  finance: {
+    titleAr: 'الحسابات والأرباح',
+    titleEn: 'Finance & Accounts',
+    descAr: 'دليل الحسابات، القيود اليومية التلقائية، وميزان المراجعة.',
+    descEn: 'Chart of accounts, automated journal entries, and trial balance.',
+  },
+  tax: {
+    titleAr: 'الضرائب والفواتير',
+    titleEn: 'Taxes & Invoices',
+    descAr: 'حساب ضريبة المبيعات والمشتريات، الإقرارات الضريبية، والفواتير الإلكترونية.',
+    descEn: 'Sales & purchase VAT tracking, tax returns, and electronic documents.',
+  },
+  hr: {
+    titleAr: 'الموظفين والرواتب',
+    titleEn: 'Staff & Payroll',
+    descAr: 'دليل الطاقم، الورديات والحضور، وفصل العمالة المباشرة عن الإدارية في مسير الرواتب.',
+    descEn: 'Team roster, shifts & attendance, and monthly payroll run.',
+  },
+  crm: {
+    titleAr: 'العملاء وبرامج الولاء',
+    titleEn: 'Guests & Loyalty',
+    descAr: 'ملفات الضيوف، سجل الزيارات، نقاط المكافآت، ومستويات العضوية.',
+    descEn: 'Guest profiles, dining history, loyalty points, and membership tiers.',
+  },
+  chat: {
+    titleAr: 'محادثات فريق العمل',
+    titleEn: 'Team Chat',
+    descAr: 'قنوات التواصل الفوري بين المطبخ والصالة والإدارة لتسريع الخدمة.',
+    descEn: 'Instant team channels linking kitchen, floor staff, and management.',
+  },
+  super_admin: {
+    titleAr: 'إدارة المنشآت',
+    titleEn: 'Establishments Control',
+    descAr: 'متابعة كافة المنشآت المسجلة، حالات الاشتراك، وجلسات الدعم الفني.',
+    descEn: 'Global tenant oversight, subscription health, and support sessions.',
+  },
+  login: {
+    titleAr: 'تسجيل الدخول',
+    titleEn: 'Sign In',
+    descAr: 'بوابة الدخول الآمن لمنظومة تايجوس أو تسجيل منشأة ضيافة جديدة.',
+    descEn: 'Secure workspace sign-in or new hospitality business onboarding.',
+  },
+};
 
 // -------------------------------------------------------------
 // BILINGUAL HELP ARTICLES (Shared Knowledge Base)
@@ -73,7 +181,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
 - هالك غير مسجل في خط التحضير (Unrecorded Waste).
 - اختلاف في كثافة أو وحدة القياس (Unit Conversion Error).
 - فاقد ذبائح وتجهيز (Yield Trim).`,
-    contentEn: `The Tygos engine multiplies POS check sales by active recipe BOM to establish Theoretical Consumption, comparing it directly to physical warehouse stock depletion.
+    contentEn: `The Tygos engine multiplies POS check sales by active standard recipes to establish Theoretical Consumption, comparing it directly to physical warehouse stock depletion.
 When positive variance occurs (actual usage exceeds theoretical), the engine calculates root cause probabilities:
 - Over-portioning on service line.
 - Unrecorded prep waste.
@@ -160,14 +268,14 @@ export const KNOWLEDGE_ITEMS: AiKnowledgeItem[] = [
     requiredRoles: ['tenant_admin', 'general_manager', 'cost_accountant', 'kitchen_manager', 'financial_manager', 'super_admin'],
     helpArticleSlug: 'recipe-true-costing',
     contextActionsAr: [
-      { label: 'عرض مؤشرات تكلفة الأغذية', action: 'NAV:cost_control' },
-      { label: 'فتح حاسبة الوصفات المعيارية', action: 'NAV:menu' },
-      { label: 'محاكاة أثر أسعار الموردين (What-If)', action: 'ACTION:simulation' },
+      { label: 'عرض مؤشرات تكلفة الطعام', action: 'NAV:cost_control' },
+      { label: 'فتح حاسبة مكونات الأطباق', action: 'NAV:menu' },
+      { label: 'فتح حاسبة اختبار الأسعار والأرباح', action: 'ACTION:simulation' },
     ],
     contextActionsEn: [
       { label: 'View Food Cost KPIs', action: 'NAV:cost_control' },
-      { label: 'Open Recipe Engineering BOM', action: 'NAV:menu' },
-      { label: 'Simulate What-If Price Impact', action: 'ACTION:simulation' },
+      { label: 'Open Dish Ingredients', action: 'NAV:menu' },
+      { label: 'Open Price & Margin Calculator', action: 'ACTION:simulation' },
     ],
   },
   {
@@ -465,18 +573,246 @@ export function findMatchingSection12Diagnostic(query: string) {
 }
 
 /**
+ * Helper to check conversational / contextual intent keywords
+ */
+function includesAny(normQ: string, terms: string[]): boolean {
+  return terms.some((t) => normQ.includes(normalizeQuery(t)));
+}
+
+/**
  * Tygos AI Assistant Decision Engine
- * Respects RBAC: Checks permissions, refuses unauthorized financial/HR queries,
- * provides contextual action buttons and deterministic explanations.
+ * Grounded in live route/URL, active theme, tenant role, and live operational snapshot.
  */
 export function processAssistantQuery(
   rawQuery: string,
   userRole: UserRole,
-  userLanguage: 'ar' | 'en' | 'fr' | 'nl' | 'tr'
+  userLanguage: 'ar' | 'en' | 'fr' | 'nl' | 'tr',
+  liveContext?: AssistantLiveContext
 ): AiAssistantMessage {
   const isAr = userLanguage === 'ar';
+  const normQ = normalizeQuery(rawQuery);
+  const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-  // 1. First check if this directly matches one of the 9 Section 12 Diagnostic Questions!
+  const pageMeta =
+    (liveContext && VIEW_DIRECTORY_META[liveContext.activeView]) || VIEW_DIRECTORY_META.dashboard;
+  const pageNameAr = liveContext?.pageTitleAr || pageMeta.titleAr;
+  const pageNameEn = liveContext?.pageTitleEn || pageMeta.titleEn;
+  const currentUrl =
+    liveContext?.currentUrl || (typeof window !== 'undefined' ? window.location.href : '#/dashboard');
+
+  // 0A. Identity / Assistant Name Inquiry ("تيجو" / "سنفور")
+  if (
+    includesAny(normQ, [
+      'تيجو',
+      'ت ي ج و',
+      'tigo',
+      'سنفور',
+      'صنفور',
+      'اسمك',
+      'انت مين',
+      'مين انت',
+      'من انت',
+      'تعرف بنفسك',
+      'عرفني بنفسك',
+      'your name',
+      'who are you',
+      'what is your name',
+    ])
+  ) {
+    const contentAr = `أهلاً بك يا ${liveContext?.userFullName || 'شريك النجاح'}! 👋\n\nأنا **تيجو (Tigo)** — المساعد الإداري والتشغيلي الذكي لمنظومة **تايجوس (TYGOS)**!\n\n🏷️ **هويتي ودوري داخل المنظومة**:\n• اسمي الرسمي: **تيجو (Tigo)** — أخدم صاحب المنشأة، الإدارة، الكاشير، المطبخ، والتكاليف والحسابات داخل تايجوس.\n• وبالتكامل مع تجربة **سفرة QR** والصالة، يتولى رفيقي **سنفور الشطور** (بالسين) خدمة الضيوف على الطاولات والكابتن والهوست ومشرفي الصالة.\n\n📍 **حالتي الآن معك**:\n• أتواجد معك حالياً في صفحة: **${pageNameAr}**\n• الرابط المباشر: ${currentUrl}\n• المنشأة النشطة: **${liveContext?.establishmentName || 'منظومة تايجوس'}**\n• ثيم المنيو النشط في سفرة QR: **${liveContext?.activeMenuThemeName || 'تايجوس الرسمي'}**\n\nاسألني يا صديقي في أي وقت عن الأرباح، التكاليف، المخزون، سفرة QR، أو الصفحة التي تقف عليها الآن!`;
+
+    const contentEn = `Hello ${liveContext?.userFullName || 'there'}! 👋\n\nI am **Tigo** — the Smart Operations & Management Assistant for **TYGOS**!\n\n🏷️ **My Role in the Ecosystem**:\n• My official name is **Tigo**, serving business owners, managers, accountants, kitchen, cost control, and inventory teams.\n• Across **Sofra QR**, Captain Floor, and Host Reception screens, our companion **Sanfor El-Shatoor** serves guests, captains, and floor managers.\n\n📍 **Live Context Awareness**:\n• Current Page: **${pageNameEn}**\n• Live Link: ${currentUrl}\n• Active Business: **${liveContext?.establishmentName || 'TYGOS Workspace'}**\n• Active Sofra QR Theme: **${liveContext?.activeMenuThemeName || 'TYGOS Signature'}**\n\nAsk me anything about profits, costs, inventory, Sofra QR, or your current screen.`;
+
+    return {
+      id: `msg-identity-${Date.now()}`,
+      sender: 'tygos_ai',
+      contentAr,
+      contentEn,
+      content: isAr ? contentAr : contentEn,
+      timestamp: nowTime,
+      suggestedActions: [
+        {
+          label: isAr ? 'أخبرني عن الصفحة الحالية والرابط' : 'What page & link am I on?',
+          query: isAr ? 'أنا في أي صفحة وما الرابط؟' : 'What page and link am I on?',
+        },
+        {
+          label: isAr ? 'ملخص الوضع التشغيلي الآن' : 'Live Operational Summary',
+          query: isAr ? 'ملخص الوضع الحالي' : 'Live operational summary',
+        },
+        {
+          label: isAr ? 'ما هي آخر التحديثات؟' : 'Latest System Updates',
+          query: isAr ? 'ما هي آخر التحديثات؟' : 'What are the latest updates?',
+        },
+      ],
+    };
+  }
+
+  // 0B. Current Page / Route / URL Context Inquiry
+  if (
+    includesAny(normQ, [
+      'انا فين',
+      'الصفحة الحالية',
+      'اي صفحة',
+      'أي صفحة',
+      'الرابط',
+      'اللينك',
+      'عنوان الصفحة',
+      'where am i',
+      'current page',
+      'current link',
+      'current url',
+      'which screen',
+      'what page',
+    ])
+  ) {
+    const contentAr = `📍 **تحديد الموقع اللحظي داخل تايجوس**:\n\n• **الصفحة المفتوحة حالياً**: ${pageNameAr}\n• **وصف الشاشة**: ${pageMeta.descAr}\n• **الرابط المباشر (URL)**:\n  \`${currentUrl}\`\n• **المنشأة**: ${liveContext?.establishmentName || '—'} (${liveContext?.establishmentCode || '—'})\n• **الحساب النشط**: ${liveContext?.userFullName || '—'}\n• **المظهر النشط**: ${liveContext?.themeMode === 'night' ? 'الوضع الليلي (#071A3D + حدود بيج رملي)' : 'الوضع النهاري (#F6EFE3 + حدود كحلي)'}`;
+
+    const contentEn = `📍 **Live Workspace Location**:\n\n• **Active Page**: ${pageNameEn}\n• **Screen Purpose**: ${pageMeta.descEn}\n• **Live Link (URL)**:\n  \`${currentUrl}\`\n• **Establishment**: ${liveContext?.establishmentName || '—'} (${liveContext?.establishmentCode || '—'})\n• **Active User**: ${liveContext?.userFullName || '—'}\n• **Active Theme**: ${liveContext?.themeMode === 'night' ? 'Night Mode (#071A3D + sandy beige contour)' : 'Day Mode (#F6EFE3 + royal navy contour)'}`;
+
+    return {
+      id: `msg-location-${Date.now()}`,
+      sender: 'tygos_ai',
+      contentAr,
+      contentEn,
+      content: isAr ? contentAr : contentEn,
+      timestamp: nowTime,
+      suggestedActions: [
+        {
+          label: isAr ? 'ملخص الأرقام المباشرة' : 'Live Numbers Summary',
+          query: isAr ? 'ملخص الوضع الحالي' : 'Live operational summary',
+        },
+        {
+          label: isAr ? 'الانتقال للكاشير (POS)' : 'Go to POS',
+          query: isAr ? 'افتح الكاشير' : 'Open POS',
+          action: 'NAV:pos',
+        },
+        {
+          label: isAr ? 'مراقبة التكاليف والهالك' : 'Costs & Waste',
+          query: isAr ? 'التكاليف والهالك' : 'Costs & Waste',
+          action: 'NAV:cost_control',
+        },
+      ],
+    };
+  }
+
+  // 0C. Live System Updates & Brand Identity Summary
+  if (
+    includesAny(normQ, [
+      'اخر التحديثات',
+      'التحديثات',
+      'التعديلات',
+      'الهويه',
+      'الالوان',
+      'التصميم',
+      'الشات الجديد',
+      'latest updates',
+      'brand colors',
+      'design updates',
+      'what changed',
+    ])
+  ) {
+    const contentAr = `✨ **أحدث ما تم تحديثه وتغذيتي به (تيجو — Tigo)**:\n\n1. **منظومة الباقات السبع المترابطة وصفحاتها المستقلة**:\n   • يمكنك استعراض ومشاركة رابط كل باقة منفردة: **سفرة QR**، **POS والصالة KDS**، **تكاليفي**، **حساباتي**، **HR & CRM**، **ERP الشامل**، و**أونرز** — مع حساب تسجيل واحد يتوسع أوتوماتيكياً عند تفعيل أي باقة إضافية.\n2. **ترابط المعادلات والحسابات لحظياً**:\n   • أي طلب عبر سفرة QR أو الكاشير يغذّي المطبخ KDS ويخصم من المخزون ويرحّل الإيراد والضريبة والقيود في **حساباتي** ويظهر في هوامش **تكاليفي**.\n3. **استوديو إدارة صفحات الهبوط للأدمن (CMS)**:\n   • تحكم كامل في النصوص والوسائط، 12 سكين جاهز، خطوط عربية وإنجليزية، ترتيب الأقسام، وألوان الوضع النهاري والليلي.\n4. **التوافق الصارم مع الموبايل والتابلت والكمبيوتر**:\n   • إغلاق كامل للانزلاق الأفقي، وتنبيهات مخصصة لكل دور عبر جرس الإشعارات، مع رفيقك **تيجو (Tigo)** و**سنفور الشطور** للضيوف والصالة.`;
+
+    const contentEn = `✨ **Latest Platform Updates Synced to Tigo**:\n\n1. **7 Modular Packages & Dedicated Shareable Pages**:\n   • **Sofra QR**, **POS & Floor KDS**, **Takalifi**, **Hisabati**, **HR & CRM**, **Complete ERP**, and **Owners BI** — unified under one establishment account that expands automatically.\n2. **Live Cross-Module Operational & Financial Math**:\n   • Orders flow seamlessly from POS & Sofra QR to KDS, stock depletion, double-entry journals, and VAT net totals.\n3. **Super Admin Landing Visual CMS Studio**:\n   • Customize copy, image/video showcases, 12 skin presets, AR/EN typography, section ordering, and Day/Night color palettes.\n4. **Strict Responsive Lock & Role Notifications**:\n   • Zero horizontal swipe overflow on mobile, plus scoped Notifications Bell alerts alongside **Tigo** and **Sanfor El-Shatoor**.`;
+
+    return {
+      id: `msg-updates-${Date.now()}`,
+      sender: 'tygos_ai',
+      contentAr,
+      contentEn,
+      content: isAr ? contentAr : contentEn,
+      timestamp: nowTime,
+      suggestedActions: [
+        {
+          label: isAr ? 'ملخص الوضع التشغيلي الآن' : 'Live Operational Summary',
+          query: isAr ? 'ملخص الوضع الحالي' : 'Live operational summary',
+        },
+        {
+          label: isAr ? 'فتح حاسبة اختبار الأسعار والأرباح' : 'Price & Margin Calculator',
+          query: isAr ? 'حاسبة الأسعار' : 'Open Simulation Workspace',
+          action: 'ACTION:simulation',
+        },
+      ],
+    };
+  }
+
+  // 0D. Live Operational Snapshot Inquiry
+  if (
+    includesAny(normQ, [
+      'ملخص',
+      'الوضع الحالي',
+      'ملخص اليوم',
+      'التقرير السريع',
+      'حاله النظام',
+      'حالة النظام',
+      'summary',
+      'live status',
+      'overview',
+      'snapshot',
+    ]) &&
+    liveContext
+  ) {
+    const canSeeFinance = [
+      'tenant_admin',
+      'general_manager',
+      'financial_manager',
+      'financial_accountant',
+      'cost_accountant',
+      'super_admin',
+    ].includes(userRole);
+
+    if (!canSeeFinance) {
+      return {
+        id: `msg-summary-denied-${Date.now()}`,
+        sender: 'tygos_ai',
+        contentAr: `أنت الآن في صفحة **${pageNameAr}**.\nملاحظة أمنية: الملخص المالي وصافي الأرباح محمي بدور (${userRole}). يمكنك طلب تصريح وصول مؤقت أو سؤالي عن مهام شاشتك الحالية.`,
+        contentEn: `You are currently on **${pageNameEn}**.\nSecurity notice: Financial profit totals are restricted for role (${userRole}). You may request temporary manager approval or ask about your active screen.`,
+        content: isAr
+          ? `أنت الآن في صفحة **${pageNameAr}**.\nملاحظة أمنية: الملخص المالي وصافي الأرباح محمي بدور (${userRole}). يمكنك طلب تصريح وصول مؤقت أو سؤالي عن مهام شاشتك الحالية.`
+          : `You are currently on **${pageNameEn}**.\nSecurity notice: Financial profit totals are restricted for role (${userRole}). You may request temporary manager approval or ask about your active screen.`,
+        timestamp: nowTime,
+        isPermissionDenied: true,
+        suggestedActions: [
+          {
+            label: isAr ? 'طلب تصريح وصول مؤقت' : 'Request Temporary Access',
+            query: isAr ? 'طلب تصريح مؤقت' : 'Request Temporary Access',
+            action: 'ACTION:request_access',
+          },
+        ],
+      };
+    }
+
+    const contentAr = `📊 **الملخص اللحظي لمنشأة ${liveContext.establishmentName}**\n\n📍 **أنت تتصفح الآن**: ${pageNameAr} (${currentUrl})\n• **سفرة QR والمطبخ**: ${liveContext.sofraOrdersCount || 0} تذاكر مطبخ نشطة | ${liveContext.pendingServiceCallsCount || 0} نداءات طاولات مفتوحة | الثيم: ${liveContext.activeMenuThemeName || '—'}\n• **عدد الوصفات النشطة**: ${liveContext.recipesCount} وصفات — أبرزها "${liveContext.activeRecipeName}" (التكلفة $${liveContext.activeRecipeCost.toFixed(2)} | البيع $${liveContext.activeRecipePrice.toFixed(2)})\n• **أعلى انحراف مخزني مرصود**: ${liveContext.topVarianceIngredientAr} بقيمة $${Math.abs(liveContext.topVarianceCost).toFixed(2)}\n• **التوصيات الذكية النشطة**: ${liveContext.recommendationsCount} توصيات للمراجعة\n• **مؤشر حاسبة الأرباح الحالية**: صافي متوقع $${liveContext.projectedMonthlyProfit.toFixed(0)} (تكلفة طعام ${liveContext.projectedFoodCostPercent.toFixed(1)}%)`;
+
+    const contentEn = `📊 **Live Snapshot for ${liveContext.establishmentName}**\n\n📍 **Current Screen**: ${pageNameEn} (${currentUrl})\n• **Sofra QR & Floor**: ${liveContext.sofraOrdersCount || 0} KDS tickets | ${liveContext.pendingServiceCallsCount || 0} open table calls | Theme: ${liveContext.activeMenuThemeName || '—'}\n• **Active Recipes**: ${liveContext.recipesCount} recipes — Spotlight: "${liveContext.activeRecipeName}" (Cost $${liveContext.activeRecipeCost.toFixed(2)} | Price $${liveContext.activeRecipePrice.toFixed(2)})\n• **Top Stock Variance**: ${liveContext.topVarianceIngredientEn} ($${Math.abs(liveContext.topVarianceCost).toFixed(2)})\n• **Active Smart Recommendations**: ${liveContext.recommendationsCount}\n• **Margin Calculator Projection**: Monthly Net Profit $${liveContext.projectedMonthlyProfit.toFixed(0)} (Food Cost ${liveContext.projectedFoodCostPercent.toFixed(1)}%)`;
+
+    return {
+      id: `msg-summary-${Date.now()}`,
+      sender: 'tygos_ai',
+      contentAr,
+      contentEn,
+      content: isAr ? contentAr : contentEn,
+      timestamp: nowTime,
+      suggestedActions: [
+        {
+          label: isAr ? 'لماذا انخفض صافي الربح؟' : 'Why did profit decrease?',
+          query: isAr ? 'لماذا انخفض صافي الربح هذا الشهر؟' : 'Why did net profit decrease this month?',
+        },
+        {
+          label: isAr ? 'فتح حاسبة اختبار الأسعار والأرباح' : 'Open Margin Calculator',
+          query: isAr ? 'حاسبة الأسعار' : 'Price & Margin Calculator',
+          action: 'ACTION:simulation',
+        },
+        {
+          label: isAr ? 'فحص انحرافات المخزون' : 'Check Stock Variances',
+          query: isAr ? 'التكاليف والهالك' : 'Costs & Waste',
+          action: 'NAV:cost_control',
+        },
+      ],
+    };
+  }
+
+  // 1. First check if this directly matches one of the 9 Core Diagnostic Questions!
   const matchedSection12 = findMatchingSection12Diagnostic(rawQuery);
   if (matchedSection12) {
     const isAuthorized = matchedSection12.requiredRoles.includes(userRole);
@@ -484,18 +820,18 @@ export function processAssistantQuery(
       return {
         id: `msg-denied-${Date.now()}`,
         sender: 'tygos_ai',
-        contentAr: `عذراً، استعلامات التحليل المالي والربحية (القسم 12) تتطلب صلاحيات إدارية خاصة تتجاوز دورك الحالي (${userRole}). يمكنك تقديم طلب تصريح أمني مؤقت ومحدد المدة للمشرف المسؤول.`,
-        contentEn: `Access restricted. Section 12 profitability & diagnostic analytics require privileged management credentials exceeding (${userRole}). Submit a timed access escalation request to your supervisor.`,
+        contentAr: `عذراً، تقارير الأرباح والتكاليف تتطلب موافقة إدارية تفوق صلاحيات حسابك الحالي (${userRole}). يمكنك إرسال طلب تصريح مؤقت للمدير المسؤول.`,
+        contentEn: `Access restricted. Profit and cost reports require manager approval beyond your current role (${userRole}). You can send a temporary access request to your manager.`,
         content: isAr
-          ? `عذراً، استعلامات التحليل المالي والربحية (القسم 12) تتطلب صلاحيات إدارية خاصة تتجاوز دورك الحالي (${userRole}). يمكنك تقديم طلب تصريح أمني مؤقت ومحدد المدة للمشرف المسؤول.`
-          : `Access restricted. Section 12 profitability & diagnostic analytics require privileged management credentials exceeding (${userRole}). Submit a timed access escalation request to your supervisor.`,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          ? `عذراً، تقارير الأرباح والتكاليف تتطلب موافقة إدارية تفوق صلاحيات حسابك الحالي (${userRole}). يمكنك إرسال طلب تصريح مؤقت للمدير المسؤول.`
+          : `Access restricted. Profit and cost reports require manager approval beyond your current role (${userRole}). You can send a temporary access request to your manager.`,
+        timestamp: nowTime,
         isPermissionDenied: true,
         permissionDeniedResource: matchedSection12.id,
         suggestedActions: [
           {
-            label: isAr ? 'تقديم طلب تصريح مؤقت' : 'Request Timed Privileged Access',
-            query: isAr ? 'طلب تصريح أمني' : 'Request Security Escalation',
+            label: isAr ? 'طلب تصريح مؤقت' : 'Request Temporary Access',
+            query: isAr ? 'طلب تصريح مؤقت' : 'Request Temporary Access',
             action: 'ACTION:request_access',
           },
         ],
@@ -508,14 +844,14 @@ export function processAssistantQuery(
     const factorsSummaryAr = diag.contributingFactors
       .map(
         (f, idx) =>
-          `${idx + 1}. **${f.nameAr}** (${f.percentageContribution}% من الأثر | ${f.impactAmount >= 0 ? '+' : ''}$${f.impactAmount.toFixed(2)}):\n   • ${f.descriptionAr}\n   • *الدليل المثبت*: ${f.evidenceNotesAr}`
+          `${idx + 1}. **${f.nameAr}** (${f.percentageContribution}% من الأثر | ${f.impactAmount >= 0 ? '+' : ''}$${f.impactAmount.toFixed(2)}):\n   • ${f.descriptionAr}\n   • *السبب المؤكد*: ${f.evidenceNotesAr}`
       )
       .join('\n\n');
 
     const factorsSummaryEn = diag.contributingFactors
       .map(
         (f, idx) =>
-          `${idx + 1}. **${f.nameEn}** (${f.percentageContribution}% impact | ${f.impactAmount >= 0 ? '+' : ''}$${f.impactAmount.toFixed(2)}):\n   • ${f.descriptionEn}\n   • *Audit Evidence*: ${f.evidenceNotesEn}`
+          `${idx + 1}. **${f.nameEn}** (${f.percentageContribution}% impact | ${f.impactAmount >= 0 ? '+' : ''}$${f.impactAmount.toFixed(2)}):\n   • ${f.descriptionEn}\n   • *Details*: ${f.evidenceNotesEn}`
       )
       .join('\n\n');
 
@@ -527,9 +863,9 @@ export function processAssistantQuery(
       .map((d) => `• ${d.department}: ${d.impactPercent}% ($${d.varianceValue.toFixed(2)})`)
       .join('\n');
 
-    const contentAr = `📊 **تشخيص القسم 12: ${diag.questionAr}**\n\n**المؤشر الإجمالي**: ${diag.headlineDeltaAr} (${diag.period})\n**الهدف المقارن**: ${diag.benchmarkTarget}\n\n### العوامل المسببة والأدلة التشغيلية:\n${factorsSummaryAr}\n\n### التوزيع حسب الأقسام ومراكز التكلفة:\n${deptSummaryAr}\n\n💡 **الخلاصة الإدارية والإجراء الموصى به**:\n${diag.managementConclusionAr}`;
+    const contentAr = `📊 **تحليل الأرباح والتكاليف: ${diag.questionAr}**\n\n**المؤشر الإجمالي**: ${diag.headlineDeltaAr} (${diag.period})\n**المعدل المستهدف**: ${diag.benchmarkTarget}\n\n### أبرز الأسباب والتفاصيل:\n${factorsSummaryAr}\n\n### توزيع الأثر حسب الأقسام:\n${deptSummaryAr}\n\n💡 **التوصية الإدارية**:\n${diag.managementConclusionAr}`;
 
-    const contentEn = `📊 **Section 12 Diagnostic: ${diag.questionEn}**\n\n**Headline Metric**: ${diag.headlineDeltaEn} (${diag.period})\n**Benchmark Target**: ${diag.benchmarkTarget}\n\n### Contributing Drivers & Operational Evidence:\n${factorsSummaryEn}\n\n### Department Cost Center Breakdown:\n${deptSummaryEn}\n\n💡 **Management Conclusion & Action**:\n${diag.managementConclusionEn}`;
+    const contentEn = `📊 **Profit & Cost Analysis: ${diag.questionEn}**\n\n**Headline Metric**: ${diag.headlineDeltaEn} (${diag.period})\n**Target Benchmark**: ${diag.benchmarkTarget}\n\n### Key Drivers & Details:\n${factorsSummaryEn}\n\n### Department Breakdown:\n${deptSummaryEn}\n\n💡 **Recommended Action**:\n${diag.managementConclusionEn}`;
 
     const suggestedActions = [
       {
@@ -538,13 +874,13 @@ export function processAssistantQuery(
         action: diag.recommendedActionRoute ? `NAV:${diag.recommendedActionRoute}` : 'ACTION:simulation',
       },
       {
-        label: isAr ? 'محاكاة الأثر المالي (What-If)' : 'Open What-If Simulation',
-        query: isAr ? 'محاكاة الأثر المالي' : 'Simulate What-If',
+        label: isAr ? 'فتح حاسبة اختبار الأسعار والأرباح' : 'Open Price & Margin Calculator',
+        query: isAr ? 'حاسبة اختبار الأسعار' : 'Price & Margin Calculator',
         action: 'ACTION:simulation',
       },
       {
-        label: isAr ? 'عرض لوحة تشخيص الأرباح' : 'View Section 12 Cockpit',
-        query: isAr ? 'تشخيص الأرباح' : 'Profit Diagnostics',
+        label: isAr ? 'عرض لوحة تحليل الأرباح' : 'View Profit Diagnostics',
+        query: isAr ? 'تحليل الأرباح' : 'Profit Diagnostics',
         action: 'NAV:dashboard',
       },
     ];
@@ -555,7 +891,7 @@ export function processAssistantQuery(
       contentAr,
       contentEn,
       content: isAr ? contentAr : contentEn,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: nowTime,
       suggestedActions,
       referencedEntities: [{ name: diag.questionEn, type: 'diagnostic', id: diag.id }],
     };
@@ -577,7 +913,7 @@ export function processAssistantQuery(
         content: isAr
           ? `عذراً، هذا الاستعلام يتعلق ببيانات (${matchedItem.keywordAr}) المحمية التي تتطلب صلاحيات إدارية خاصة تتجاوز دورك الحالي (${userRole}). يمكنك تقديم طلب تصريح أمني مؤقت ومحدد المدة للمشرف المسؤول.`
           : `Access restricted. Query involves protected (${matchedItem.keywordEn}) data exceeding your current role permissions (${userRole}). You may submit a temporary timed privileged access request to your authorized supervisor.`,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        timestamp: nowTime,
         isPermissionDenied: true,
         permissionDeniedResource: matchedItem.id,
         suggestedActions: [
@@ -600,8 +936,8 @@ export function processAssistantQuery(
       ? matchedItem.contextActionsAr?.map((a) => ({ label: a.label, query: a.label, action: a.action }))
       : matchedItem.contextActionsEn?.map((a) => ({ label: a.label, query: a.label, action: a.action }));
 
-    let contentAr = `${matchedItem.descriptionAr}\n\nتوصية المحرك الذكي: يمكنك فتح الشاشة ذات الصلة أو محاكاة أثر المتغيرات مباشرة باستخدام الأدوات أدناه.`;
-    let contentEn = `${matchedItem.descriptionEn}\n\nEngine Guidance: You can inspect the designated module or test parameter impact using the contextual actions below.`;
+    let contentAr = `${matchedItem.descriptionAr}\n\n📍 الصفحة المفتوحة الآن: **${pageNameAr}**\nتوصية المساعد: يمكنك فتح الشاشة ذات الصلة أو اختبار أثر المتغيرات مباشرة باستخدام الأزرار أدناه.`;
+    let contentEn = `${matchedItem.descriptionEn}\n\n📍 Current Page: **${pageNameEn}**\nAssistant Guidance: You can inspect the designated module or test parameter impact using the buttons below.`;
 
     if (matchedItem.id === 'k-food-cost') {
       contentAr = `معدل تكلفة الطعام الحالي للمنشأة هو 31.4% (الهدف المعياري: 30.0%).\n\nأعلى الأصناف تكلفة هذا الأسبوع:\n• شريحة ترافل ريب آي (Food Cost: 38.5%)\n• برجر واغيو مدخن (Food Cost: 34.2%)\n\nالأثر المالي: تقلبات أسعار شراء اللحوم (+14.2%) وهالك التحضير الصباحي هما العاملان الرئيسيان.`;
@@ -617,15 +953,15 @@ export function processAssistantQuery(
       contentAr,
       contentEn,
       content: isAr ? contentAr : contentEn,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: nowTime,
       suggestedActions: actions || [],
       referencedEntities: matchedItem.targetView ? [{ name: matchedItem.keywordEn, type: 'module', id: matchedItem.targetView }] : [],
     };
   }
 
-  // Fallback for general hospitality guidance
-  const defaultAr = `مرحباً بك في مساعد Tygos الذكي للإدارة والتشغيل.\n\nيمكنني مساعدتك في:\n1. تحليل أسباب تغير الأرباح وتكلفة الأغذية (Food Cost).\n2. تدقيق انحرافات الاستهلاك النظري مقابل الفعلي في المستودعات.\n3. محاكاة أثر أسعار الموردين وسعر البيع عبر أداة (What-If).\n4. توجيهك لشاشات المنظومة والإرشادات التشغيلية المعتمدة.`;
-  const defaultEn = `Welcome to the Tygos Operational & Management Intelligence Assistant.\n\nI can assist you with:\n1. Analyzing monthly profit drivers and Food Cost variance.\n2. Reconciling theoretical vs actual ingredient warehouse consumption.\n3. Simulating supplier price drift and menu pricing with the What-If tool.\n4. Guiding you through system modules and standardized SOP documentation.`;
+  // Fallback grounded in active page & live context
+  const defaultAr = `أهلاً بك! أنا **تيجو (Tigo)** مساعدك الذكي في تايجوس.\n📍 أنت تقف حالياً على صفحة: **${pageNameAr}** (${currentUrl})\n\nيمكنني مساعدتك فوراً في:\n1. تحليل أسباب تغير الأرباح وتكلفة الطعام والمشروبات.\n2. متابعة فروقات الاستهلاك الفعلي والهالك في المستودعات.\n3. ملخص الوضع التشغيلي الحالي للمنشأة والتحديثات الأخيرة.\n4. اختبار أثر أسعار الموردين وسعر البيع عبر حاسبة الأسعار والأرباح.`;
+  const defaultEn = `Welcome! I am **Tigo**, your TYGOS Smart Assistant.\n📍 You are currently viewing: **${pageNameEn}** (${currentUrl})\n\nI can help you right now with:\n1. Analyzing monthly profits and food & beverage costs.\n2. Checking warehouse stock variances and waste.\n3. Live operational snapshots and latest platform updates.\n4. Testing supplier pricing and menu prices with the Margin Calculator.`;
 
   return {
     id: `msg-${Date.now()}`,
@@ -633,23 +969,27 @@ export function processAssistantQuery(
     contentAr: defaultAr,
     contentEn: defaultEn,
     content: isAr ? defaultAr : defaultEn,
-    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    timestamp: nowTime,
     suggestedActions: [
       {
-        label: isAr ? 'ليه الـ Food Cost زاد؟' : 'Why did Food Cost increase?',
+        label: isAr ? 'أهلاً تيجو، عرفني بنفسك' : 'Hi Tigo, who are you?',
+        query: isAr ? 'تيجو' : 'Tigo',
+      },
+      {
+        label: isAr ? 'أين أنا الآن؟ (الصفحة والرابط)' : 'Where am I? (Page & Link)',
+        query: isAr ? 'أنا في أي صفحة وما الرابط؟' : 'What page and link am I on?',
+      },
+      {
+        label: isAr ? 'لماذا زادت تكلفة الطعام؟' : 'Why did Food Cost increase?',
         query: isAr ? 'ليه الـ Food Cost زاد؟' : 'Why did Food Cost increase?',
       },
       {
-        label: isAr ? 'أسباب تغير الأرباح' : 'Analyze Profit Drivers',
-        query: isAr ? 'أسباب تغير الأرباح' : 'Analyze Profit Drivers',
+        label: isAr ? 'ملخص الوضع الحالي' : 'Live Summary',
+        query: isAr ? 'ملخص الوضع الحالي' : 'Live operational summary',
       },
       {
-        label: isAr ? 'انحرافات المستودعات' : 'Warehouse Variances',
-        query: isAr ? 'انحرافات المستودعات' : 'Warehouse Variances',
-      },
-      {
-        label: isAr ? 'فتح أداة المحاكاة (What-If)' : 'Open What-If Simulation',
-        query: isAr ? 'فتح أداة المحاكاة' : 'Open Simulation Workspace',
+        label: isAr ? 'حاسبة اختبار الأسعار والأرباح' : 'Price & Margin Calculator',
+        query: isAr ? 'حاسبة الأسعار' : 'Open Simulation Workspace',
         action: 'ACTION:simulation',
       },
     ],

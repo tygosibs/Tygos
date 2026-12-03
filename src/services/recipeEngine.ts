@@ -105,7 +105,7 @@ export function calculateRecipeTrueCost(
   const suggestedSellingPrice =
     targetFoodCostPercentage > 0 ? (costPerPortion / (targetFoodCostPercentage / 100)) : costPerPortion * 3;
 
-  const grossMarginAmount = Math.max(0, currentSellingPrice - costPerPortion);
+  const grossMarginAmount = currentSellingPrice - costPerPortion;
   const grossMarginPercentage = currentSellingPrice > 0 ? (grossMarginAmount / currentSellingPrice) * 100 : 0;
   const foodCostPercentage = currentSellingPrice > 0 ? (costPerPortion / currentSellingPrice) * 100 : 0;
   const variancePercentage = foodCostPercentage - targetFoodCostPercentage;
@@ -169,7 +169,7 @@ export function createRecipeVersionSnapshot(
     laborRatePerHour,
     costBreakdown,
     sopInstructionsAr: 'التحضير المعياري بحسب مواصفات الجودة المعتمدة لسلسلة Tygos.',
-    sopInstructionsEn: 'Standard operational preparation according to approved Tygos SOP specifications.',
+    sopInstructionsEn: 'Standard operational preparation according to approved Tygos preparation standards.',
     changeLogReason: changeReason,
     authorUsername: author,
   };

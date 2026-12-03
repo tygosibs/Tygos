@@ -188,14 +188,14 @@ export const DEMO_USERS: Record<string, User> = {
   super_admin: {
     id: 'usr-super',
     username: 'tygos_super',
-    fullName: 'Director David Sterling',
-    email: 'director@tygos.com',
+    fullName: 'إدارة منظومة تايجوس',
+    email: 'tygosibs@gmail.com',
     phone: '+1 800 894 6700',
     role: 'super_admin',
     establishmentId: 'tygos-global',
     establishmentCode: 'SYS.0000',
-    establishmentName: 'Tygos Global Cloud Operations',
-    branchName: 'Platform Headquarters',
+    establishmentName: 'إدارة منظومة تايجوس للضيافة',
+    branchName: 'المقر الرئيسي للمنصة',
   },
   tenant_admin: {
     id: 'usr-tenant',
@@ -555,7 +555,7 @@ export const MOCK_MENU_ITEMS: MenuItem[] = [
   },
   {
     id: 'prd-5',
-    name: 'Electric Cyan Botanical Mocktail',
+    name: 'Signature Botanical Mocktail',
     category: 'Mixology & Beverages',
     department: 'Bar',
     sellingPrice: 12.0,
